@@ -14,6 +14,7 @@ from tests.conftest import (
     USER_EMAIL,
     USER_ID,
     WEBHOOK_SECRET,
+    make_departure,
     make_order,
     sign,
 )

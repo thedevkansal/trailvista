@@ -4,20 +4,29 @@ from datetime import date
 import pytest
 
 import payments
-from tests.conftest import CHEAP_TREK, TREK_PRICES, USER_ID
+from tests.conftest import CHEAP_TREK, TREK_PRICES, USER_ID, make_departure
+
+DEPARTURE = "2027-02-15"
+
+
+@pytest.fixture(autouse=True)
+def fixed_today(monkeypatch):
+    monkeypatch.setattr(payments, "_today_ist", lambda: date(2026, 10, 19))
+
+
+def order_body(**extra):
+    return {"trek_id": CHEAP_TREK, "departure_date": DEPARTURE, **extra}
 
 
 def test_invalid_trek_rejected(harness):
-    resp = harness.client.post("/payments/create-order", json={"trek_id": "not-a-trek"})
+    resp = harness.client.post("/payments/create-order", json=order_body(trek_id="not-a-trek"))
 
     assert resp.status_code == 400
     assert harness.razorpay.created_orders == []
 
 
 def test_amount_comes_from_server_price_and_currency_forced_to_inr(harness):
-    resp = harness.client.post(
-        "/payments/create-order", json={"trek_id": CHEAP_TREK, "currency": "USD"}
-    )
+    resp = harness.client.post("/payments/create-order", json=order_body(currency="USD"))
 
     assert resp.status_code == 200
     created = harness.razorpay.created_orders[0]
@@ -28,17 +37,16 @@ def test_amount_comes_from_server_price_and_currency_forced_to_inr(harness):
 
 
 def test_notes_bind_trek_and_user(harness):
-    harness.client.post("/payments/create-order", json={"trek_id": CHEAP_TREK})
+    harness.client.post("/payments/create-order", json=order_body())
 
-    assert harness.razorpay.created_orders[0]["notes"] == {"trek_id": CHEAP_TREK, "user_id": USER_ID}
+    assert harness.razorpay.created_orders[0]["notes"] == {
+        "trek_id": CHEAP_TREK,
+        "user_id": USER_ID,
+        "departure_date": DEPARTURE,
+    }
 
 
-@pytest.fixture
-def fixed_today(monkeypatch):
-    monkeypatch.setattr(payments, "_today_ist", lambda: date(2026, 10, 19))
-
-
-def test_departure_date_stored_in_notes(harness, fixed_today):
+def test_departure_date_stored_in_notes(harness):
     resp = harness.client.post(
         "/payments/create-order", json={"trek_id": CHEAP_TREK, "departure_date": "2027-02-15"}
     )
@@ -51,7 +59,7 @@ def test_departure_date_stored_in_notes(harness, fixed_today):
     }
 
 
-def test_past_departure_date_rejected(harness, fixed_today):
+def test_past_departure_date_rejected(harness):
     resp = harness.client.post(
         "/payments/create-order", json={"trek_id": CHEAP_TREK, "departure_date": "2026-02-15"}
     )
@@ -61,7 +69,7 @@ def test_past_departure_date_rejected(harness, fixed_today):
     assert harness.razorpay.created_orders == []
 
 
-def test_yesterday_rejected_today_allowed(harness, fixed_today):
+def test_yesterday_rejected_today_allowed(harness):
     yesterday = harness.client.post(
         "/payments/create-order", json={"trek_id": CHEAP_TREK, "departure_date": "2026-10-18"}
     )

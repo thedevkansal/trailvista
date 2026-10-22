@@ -238,98 +238,90 @@ def _parse_departure_date(value: Optional[str]) -> Optional[str]:
         return None
 
 
-def _find_booking_by_payment_id(payment_id: str) -> Optional[dict[str, Any]]:
-    logger.info("booking_lookup_started payment_id=%s", payment_id)
+BOOKING_SAVE_FAILED = "Payment verified but booking could not be saved."
+
+
+def _get_departure(trek_id: str, departure_date: str) -> Optional[dict[str, Any]]:
+    """Seat inventory row for one departure, or None if it isn't listed."""
     try:
         response = requests.get(
-            rest_url("bookings"),
+            rest_url("departures"),
             params={
-                "razorpay_payment_id": f"eq.{payment_id}",
-                "select": "*",
+                "trek_id": f"eq.{trek_id}",
+                "departure_date": f"eq.{departure_date}",
+                "select": "id,trek_id,departure_date,capacity,seats_booked",
                 "limit": "1",
             },
             headers=db_headers(),
             timeout=15,
         )
     except requests.RequestException as exc:
-        logger.error("booking_lookup network error: %s", exc)
-        raise HTTPException(
-            status_code=500,
-            detail="Payment verified but booking could not be saved.",
-        ) from exc
+        logger.error("departure_lookup network error: %s", exc)
+        raise HTTPException(status_code=502, detail="Unable to check seat availability.") from exc
 
     if response.status_code >= 400:
-        log_error("booking_lookup", response)
-        if response.status_code == 403 and "42501" in response.text:
-            logger.error(
-                "Run supabase/migrations/002_bookings_service_role_grants.sql in Supabase SQL Editor"
-            )
-        raise HTTPException(
-            status_code=500,
-            detail="Payment verified but booking could not be saved.",
-        )
+        log_error("departure_lookup", response)
+        raise HTTPException(status_code=502, detail="Unable to check seat availability.")
 
     rows = response.json()
-    if isinstance(rows, list) and rows:
-        logger.info("booking_lookup_found payment_id=%s", payment_id)
-        return rows[0]
-    logger.info("booking_lookup_empty payment_id=%s", payment_id)
-    return None
+    return rows[0] if isinstance(rows, list) and rows else None
 
 
-def _insert_booking(booking_row: dict[str, Any]) -> tuple[dict[str, Any], bool]:
-    """Insert a booking. Returns (row, created); created is False when the unique
-    razorpay_payment_id constraint hit and the existing row was returned instead."""
+def seats_left(departure: dict[str, Any]) -> int:
+    return max(int(departure.get("capacity") or 0) - int(departure.get("seats_booked") or 0), 0)
+
+
+def _call_record_paid_booking(args: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    """Run the record_paid_booking RPC (supabase/migrations/009_*), which inserts
+    the booking and takes its seat atomically. Returns (booking, created)."""
     logger.info(
-        "booking_insert_started payment_id=%s user_id=%s trek_id=%s",
-        booking_row.get("razorpay_payment_id"),
-        booking_row.get("user_id"),
-        booking_row.get("trek_id"),
+        "booking_record_started payment_id=%s user_id=%s trek_id=%s",
+        args.get("p_payment_id"),
+        args.get("p_user_id"),
+        args.get("p_trek_id"),
     )
     try:
         response = requests.post(
-            rest_url("bookings"),
+            rest_url("rpc/record_paid_booking"),
             headers=db_headers(),
-            json=booking_row,
+            json=args,
             timeout=15,
         )
     except requests.RequestException as exc:
-        logger.error("booking_insert network error: %s", exc)
-        raise HTTPException(
-            status_code=500,
-            detail="Payment verified but booking could not be saved.",
-        ) from exc
+        logger.error("booking_record network error: %s", exc)
+        raise HTTPException(status_code=500, detail=BOOKING_SAVE_FAILED) from exc
 
-    if response.status_code in (200, 201):
-        rows = response.json()
-        if isinstance(rows, list) and rows:
-            logger.info(
-                "booking_insert_success payment_id=%s booking_id=%s",
-                booking_row.get("razorpay_payment_id"),
-                rows[0].get("id"),
-            )
-            return rows[0], True
-        log_error("booking_insert_empty_body", response)
-        raise HTTPException(
-            status_code=500,
-            detail="Payment verified but booking could not be saved.",
-        )
+    if response.status_code != 200:
+        log_error("booking_record", response)
+        if response.status_code == 404:
+            logger.error("Run supabase/migrations/009_departures_seat_inventory.sql in Supabase SQL Editor")
+        raise HTTPException(status_code=500, detail=BOOKING_SAVE_FAILED)
 
-    if response.status_code == 409:
-        logger.info("booking_insert_conflict payment_id=%s", booking_row.get("razorpay_payment_id"))
-        existing = _find_booking_by_payment_id(booking_row["razorpay_payment_id"])
-        if existing:
-            return existing, False
+    result = response.json()
+    booking = result.get("booking") if isinstance(result, dict) else None
+    if not isinstance(booking, dict):
+        log_error("booking_record_empty_body", response)
+        raise HTTPException(status_code=500, detail=BOOKING_SAVE_FAILED)
 
-    log_error("booking_insert", response)
-    if response.status_code == 403 and "42501" in response.text:
-        logger.error(
-            "Run supabase/migrations/002_bookings_service_role_grants.sql in Supabase SQL Editor"
-        )
-    raise HTTPException(
-        status_code=500,
-        detail="Payment verified but booking could not be saved.",
+    created = bool(result.get("created"))
+    logger.info(
+        "booking_record_done payment_id=%s booking_id=%s created=%s status=%s",
+        args.get("p_payment_id"),
+        booking.get("id"),
+        created,
+        booking.get("booking_status"),
     )
+    return booking, created
+
+
+OVERBOOKED_MESSAGE = (
+    "Your payment was received, but this departure filled up just before it went through. "
+    "Our team will contact you to move you to another date or refund you in full."
+)
+
+
+def _is_overbooked(booking: dict[str, Any]) -> bool:
+    return booking.get("booking_status") == "overbooked"
 
 
 class BookingOwnershipConflict(HTTPException):
@@ -346,25 +338,20 @@ def _record_booking(
     departure_date: Optional[str],
 ) -> tuple[dict[str, Any], bool]:
     """Single insert path shared by /verify and the webhook. Idempotent on
-    razorpay_payment_id: returns (booking, created) and never creates a duplicate.
-    Raises 409 if the payment is already booked under a different user."""
-    existing = _find_booking_by_payment_id(payment_id)
-    if existing:
-        booking, created = existing, False
-    else:
-        booking_row = {
-            "user_id": user_id,
-            "trek_id": trek_id,
-            "amount": TREK_PRICES[trek_id],
-            "currency": BOOKING_CURRENCY,
-            "razorpay_order_id": order_id,
-            "razorpay_payment_id": payment_id,
-            "payment_status": "paid",
-            "booking_status": "confirmed",
+    razorpay_payment_id: returns (booking, created) and never creates a duplicate
+    or takes a second seat. Raises 409 if the payment is already booked under a
+    different user."""
+    booking, created = _call_record_paid_booking(
+        {
+            "p_user_id": user_id,
+            "p_trek_id": trek_id,
+            "p_amount": TREK_PRICES[trek_id],
+            "p_currency": BOOKING_CURRENCY,
+            "p_order_id": order_id,
+            "p_payment_id": payment_id,
+            "p_departure_date": departure_date,
         }
-        if departure_date:
-            booking_row["departure_date"] = departure_date
-        booking, created = _insert_booking(booking_row)
+    )
 
     if booking.get("user_id") != user_id:
         logger.warning(
@@ -386,18 +373,26 @@ def create_order(body: CreateOrderRequest, user_id: str = Depends(get_current_us
     if body.trek_id not in TREK_PRICES:
         raise HTTPException(status_code=400, detail="Invalid trek.")
 
+    if not body.departure_date or not body.departure_date.strip():
+        raise HTTPException(status_code=400, detail="Choose a departure date.")
     departure_date = _parse_departure_date(body.departure_date)
-    if body.departure_date and body.departure_date.strip() and not departure_date:
+    if not departure_date:
         raise HTTPException(status_code=400, detail="Invalid departure date.")
-    if departure_date and date.fromisoformat(departure_date) < _today_ist():
+    if date.fromisoformat(departure_date) < _today_ist():
         raise HTTPException(status_code=400, detail="This departure date has already passed.")
+
+    # Checked again atomically when the payment is recorded; this stops people
+    # paying for a departure that is already full.
+    departure = _get_departure(body.trek_id, departure_date)
+    if departure is None:
+        raise HTTPException(status_code=400, detail="This departure isn't open for booking.")
+    if seats_left(departure) <= 0:
+        raise HTTPException(status_code=409, detail="This departure is sold out.")
 
     amount_inr = TREK_PRICES[body.trek_id]
     amount_paise = int(amount_inr * 100)
     currency = BOOKING_CURRENCY
-    notes = {"trek_id": body.trek_id, "user_id": user_id}
-    if departure_date:
-        notes["departure_date"] = departure_date
+    notes = {"trek_id": body.trek_id, "user_id": user_id, "departure_date": departure_date}
 
     key_id = os.environ.get("RAZORPAY_KEY_ID")
     client = get_razorpay_client()
@@ -484,12 +479,15 @@ def verify_payment(
         payment_id=body.razorpay_payment_id,
         departure_date=departure_date,
     )
-    if not created:
-        # Already recorded (earlier verify call or the webhook), which sent the email.
+    if created and _is_overbooked(booking):
+        logger.error("verify: payment_id=%s paid for a full departure; booking needs staff follow-up", body.razorpay_payment_id)
+    if not created or _is_overbooked(booking):
+        # Already recorded (earlier verify call or the webhook), which sent the email;
+        # or there was no seat left, so a "confirmed" email would be wrong.
         return {
             "success": True,
             "booking": booking,
-            "message": "Booking already confirmed.",
+            "message": OVERBOOKED_MESSAGE if _is_overbooked(booking) else "Booking already confirmed.",
             "email_sent": False,
             "email_to": None,
         }
@@ -628,7 +626,9 @@ def _handle_webhook(
         logger.error("webhook: payment_id=%s already booked under another user", payment_id)
         return {"status": "conflict"}
 
-    if created:
+    if created and _is_overbooked(booking):
+        logger.error("webhook: payment_id=%s paid for a full departure; booking needs staff follow-up", payment_id)
+    elif created:
         recipient_email, customer_name = _account_contact(user_id)
         recipient_email = recipient_email or payment.get("email")
         if recipient_email:
