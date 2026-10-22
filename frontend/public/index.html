@@ -3,7 +3,17 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#071827" />
+        <meta name="theme-color" content="#F5F1EA" />
+        <!-- Apply the saved theme before first paint so light mode never flashes dark. -->
+        <script>
+            try {
+                if (localStorage.getItem('trailvista-theme') !== 'dark') {
+                    document.documentElement.classList.add('light-mode');
+                }
+            } catch (e) {
+                document.documentElement.classList.add('light-mode');
+            }
+        </script>
         <meta name="description" content="TrailVista - Book Himalayan treks, expeditions, and adventure trips in India. Experience trekking in Uttarakhand, Himachal, Kashmir, and Ladakh." />
         <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
         <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
