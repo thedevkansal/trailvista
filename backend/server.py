@@ -8,6 +8,7 @@ load_dotenv(ROOT_DIR / ".env")
 
 from fastapi import FastAPI, APIRouter, Request
 from fastapi.responses import JSONResponse
+from admin import admin_router
 from coupons import coupons_router
 from enquiries import enquiries_router
 from payments import payments_router
@@ -50,7 +51,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
     allow_credentials=False,  # auth uses bearer tokens, not cookies
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )
 
@@ -65,6 +66,7 @@ async def health_check():
 api_router.include_router(payments_router)
 api_router.include_router(enquiries_router)
 api_router.include_router(coupons_router)
+api_router.include_router(admin_router)
 app.include_router(api_router)
 
 
