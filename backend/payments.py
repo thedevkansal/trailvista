@@ -19,6 +19,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, BackgroundTasks, 
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
+from coupons import MIN_ORDER_PAISE, quote as quote_coupon, rupees
 from email_service import send_booking_confirmation_email
 from supabase_rest import (
     db_headers,
@@ -82,6 +83,7 @@ class CreateOrderRequest(BaseModel):
     # Accepted for backwards compatibility with the frontend; ignored — orders are always INR.
     currency: Optional[str] = None
     departure_date: Optional[str] = None
+    coupon_code: Optional[str] = Field(None, max_length=64)
 
 
 class CreateOrderResponse(BaseModel):
@@ -90,6 +92,10 @@ class CreateOrderResponse(BaseModel):
     currency: str
     key_id: str
     trek_id: str
+    # Paise, like amount. original_amount - discount_amount == amount.
+    original_amount: int
+    discount_amount: int = 0
+    coupon_code: Optional[str] = None
 
 
 class VerifyPaymentRequest(BaseModel):
@@ -152,6 +158,31 @@ def verify_razorpay_signature(order_id: str, payment_id: str, signature: str, se
     return hmac.compare_digest(expected, signature)
 
 
+def _order_discount_paise(notes: dict[str, Any]) -> Optional[int]:
+    """Discount create_order recorded on the order, or None if the notes are malformed."""
+    raw = notes.get("discount_paise")
+    if raw in (None, "", 0, "0"):
+        return 0
+    try:
+        discount = int(raw)
+    except (TypeError, ValueError):
+        return None
+    return discount if discount > 0 and notes.get("coupon_code") else None
+
+
+def _expected_order_paise(notes: dict[str, Any]) -> Optional[int]:
+    """Amount create_order would have charged for these notes: the server-side trek
+    price less the coupon discount it recorded."""
+    trek_id = notes.get("trek_id")
+    discount = _order_discount_paise(notes)
+    if trek_id not in TREK_PRICES or discount is None:
+        return None
+    price = int(TREK_PRICES[trek_id] * 100)
+    if discount and price - discount < MIN_ORDER_PAISE:
+        return None
+    return price - discount
+
+
 def _order_mismatches(
     order: dict[str, Any],
     expected_trek_id: Optional[str] = None,
@@ -165,14 +196,14 @@ def _order_mismatches(
 
     order_trek_id = notes.get("trek_id")
     order_user_id = notes.get("user_id")
-    expected_amount = TREK_PRICES.get(order_trek_id) if order_trek_id else None
+    expected_paise = _expected_order_paise(notes) if order_trek_id else None
 
     mismatches = []
     if not order_trek_id or (expected_trek_id is not None and order_trek_id != expected_trek_id):
         mismatches.append("trek_id")
     if not order_user_id or (expected_user_id is not None and order_user_id != expected_user_id):
         mismatches.append("user_id")
-    if expected_amount is None or order.get("amount") != int(expected_amount * 100):
+    if expected_paise is None or order.get("amount") != expected_paise:
         mismatches.append("amount")
     if order.get("currency") != BOOKING_CURRENCY:
         mismatches.append("currency")
@@ -332,8 +363,7 @@ class BookingOwnershipConflict(HTTPException):
 def _record_booking(
     *,
     user_id: str,
-    trek_id: str,
-    order_id: str,
+    order: dict[str, Any],
     payment_id: str,
     departure_date: Optional[str],
 ) -> tuple[dict[str, Any], bool]:
@@ -341,15 +371,20 @@ def _record_booking(
     razorpay_payment_id: returns (booking, created) and never creates a duplicate
     or takes a second seat. Raises 409 if the payment is already booked under a
     different user."""
+    # The order has already passed _order_mismatches, so its amount and notes
+    # are what create_order charged.
+    notes = order["notes"]
     booking, created = _call_record_paid_booking(
         {
             "p_user_id": user_id,
-            "p_trek_id": trek_id,
-            "p_amount": TREK_PRICES[trek_id],
+            "p_trek_id": notes["trek_id"],
+            "p_amount": rupees(order["amount"]),
             "p_currency": BOOKING_CURRENCY,
-            "p_order_id": order_id,
+            "p_order_id": order["id"],
             "p_payment_id": payment_id,
             "p_departure_date": departure_date,
+            "p_coupon_code": notes.get("coupon_code") or None,
+            "p_discount_amount": rupees(_order_discount_paise(notes) or 0),
         }
     )
 
@@ -389,10 +424,20 @@ def create_order(body: CreateOrderRequest, user_id: str = Depends(get_current_us
     if seats_left(departure) <= 0:
         raise HTTPException(status_code=409, detail="This departure is sold out.")
 
-    amount_inr = TREK_PRICES[body.trek_id]
-    amount_paise = int(amount_inr * 100)
+    original_paise = int(TREK_PRICES[body.trek_id] * 100)
+    discount = 0
+    coupon_code = None
+    if body.coupon_code and body.coupon_code.strip():
+        coupon_quote = quote_coupon(body.coupon_code, body.trek_id)
+        coupon_code, discount = coupon_quote.code, coupon_quote.discount_paise
+    amount_paise = original_paise - discount
     currency = BOOKING_CURRENCY
     notes = {"trek_id": body.trek_id, "user_id": user_id, "departure_date": departure_date}
+    if coupon_code:
+        # Notes can only be set with our secret key, so verify and the webhook
+        # trust them to say which discount this order was priced with.
+        notes["coupon_code"] = coupon_code
+        notes["discount_paise"] = str(discount)
 
     key_id = os.environ.get("RAZORPAY_KEY_ID")
     client = get_razorpay_client()
@@ -418,6 +463,9 @@ def create_order(body: CreateOrderRequest, user_id: str = Depends(get_current_us
         currency=order["currency"],
         key_id=key_id,
         trek_id=body.trek_id,
+        original_amount=original_paise,
+        discount_amount=discount,
+        coupon_code=coupon_code,
     )
 
 
@@ -464,7 +512,8 @@ def verify_payment(
 
     order = _fetch_verified_order(body.razorpay_order_id, body.trek_id, user_id)
     trek_id = order["notes"]["trek_id"]
-    if body.amount is not None and float(body.amount) != float(TREK_PRICES[trek_id]):
+    # Optional client echo of the rupee amount it was charged (after any discount).
+    if body.amount is not None and round(float(body.amount) * 100) != order["amount"]:
         raise HTTPException(status_code=400, detail="Invalid payment amount.")
 
     # Date stored on the order at create time wins; body value covers older clients.
@@ -474,8 +523,7 @@ def verify_payment(
 
     booking, created = _record_booking(
         user_id=user_id,
-        trek_id=trek_id,
-        order_id=body.razorpay_order_id,
+        order=order,
         payment_id=body.razorpay_payment_id,
         departure_date=departure_date,
     )
@@ -617,8 +665,7 @@ def _handle_webhook(
     try:
         booking, created = _record_booking(
             user_id=user_id,
-            trek_id=trek_id,
-            order_id=order_id,
+            order={**order, "id": order_id},
             payment_id=payment_id,
             departure_date=_parse_departure_date(notes.get("departure_date")),
         )
