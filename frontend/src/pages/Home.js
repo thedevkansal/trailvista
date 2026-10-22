@@ -61,28 +61,28 @@ const Home = () => {
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <RevealHeading
             lines={['Small groups.', 'Certified leaders.', 'Dates that hold.']}
-            className="font-display text-4xl font-medium leading-[1.02] tracking-tight text-white sm:text-5xl lg:col-span-7 lg:text-[64px]"
+            className="font-display text-4xl font-medium leading-[1.02] tracking-tight text-tv-fg sm:text-5xl lg:col-span-7 lg:text-[64px]"
           />
           <FadeIn delay={0.2} className="lg:col-span-5 lg:pt-3">
-            <p className="text-lg leading-relaxed text-[#94A3B8]">
+            <p className="text-lg leading-relaxed text-tv-muted">
               TrailVista runs small-batch Himalayan treks led by mountain rescue professionals. You bring the legs;
               we handle permits, camps, food, safety and the logistics of getting you to the top and back.
             </p>
-            <Link to="/about" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#38BDF8]">
+            <Link to="/about" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-tv-fg hover:text-tv-accent">
               How we run our treks <ArrowUpRight className="h-4 w-4" />
             </Link>
           </FadeIn>
         </div>
 
-        <dl className="mx-auto mt-16 grid max-w-7xl grid-cols-3 border-y border-white/10 lg:mt-24">
+        <dl className="mx-auto mt-16 grid max-w-7xl grid-cols-3 border-y border-tv-fg/10 lg:mt-24">
           {[
             { value: <CountUp to={25000} suffix="+" />, label: 'trekkers guided' },
             { value: <CountUp to={120} suffix="+" />, label: 'departures a year' },
             { value: <CountUp to={4.9} decimals={1} />, label: 'average rating' },
           ].map((stat, i) => (
-            <div key={i} className={`py-8 sm:py-10 ${i > 0 ? 'border-l border-white/10 pl-4 sm:pl-10' : 'pr-4'}`}>
-              <dd className="font-display text-3xl font-medium tracking-tight text-white sm:text-5xl lg:text-6xl">{stat.value}</dd>
-              <dt className="mt-2 text-xs text-[#94A3B8] sm:text-sm">{stat.label}</dt>
+            <div key={i} className={`py-8 sm:py-10 ${i > 0 ? 'border-l border-tv-fg/10 pl-4 sm:pl-10' : 'pr-4'}`}>
+              <dd className="font-display text-3xl font-medium tracking-tight text-tv-fg sm:text-5xl lg:text-6xl">{stat.value}</dd>
+              <dt className="mt-2 text-xs text-tv-muted sm:text-sm">{stat.label}</dt>
             </div>
           ))}
         </dl>
@@ -102,7 +102,7 @@ const Home = () => {
             <p>Our most-booked routes this season, from first-timer winter summits to week-long lake crossings.</p>
             <Link
               to="/treks"
-              className="mt-4 inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#38BDF8]"
+              className="mt-4 inline-flex items-center gap-1.5 font-semibold text-tv-fg hover:text-tv-accent"
               data-testid="view-all-treks-button"
             >
               View all {treks.length} treks <ArrowUpRight className="h-4 w-4" />
@@ -144,7 +144,7 @@ const Home = () => {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <RevealHeading
               lines={['How we keep you', 'safe up there']}
-              className="font-display text-4xl font-medium leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl"
+              className="font-display text-4xl font-medium leading-[1.02] tracking-tight text-tv-fg sm:text-5xl lg:text-6xl"
             />
             <FadeIn delay={0.15} className="tv-cinematic relative mt-10 hidden aspect-[4/5] overflow-hidden rounded-[28px] lg:block">
               <img src={galleryImages[1].url} alt={galleryImages[1].description} className="h-full w-full object-cover" />
@@ -152,22 +152,22 @@ const Home = () => {
           </div>
 
           <div>
-            <ul className="divide-y divide-white/10 border-y border-white/10">
+            <ul className="divide-y divide-tv-fg/10 border-y border-tv-fg/10">
               {SAFETY.map(({ icon: Icon, title, desc }, i) => (
                 <FadeIn as="li" key={title} delay={i * 0.05} className="flex gap-5 py-7 sm:py-9">
-                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-white/10 text-[#F2A65A]">
+                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-tv-fg/10 text-alpenglow">
                     <Icon className="h-5 w-5" />
                   </span>
                   <div>
-                    <h3 className="font-display text-xl font-medium text-white sm:text-2xl">{title}</h3>
-                    <p className="mt-2 max-w-md leading-relaxed text-[#94A3B8]">{desc}</p>
+                    <h3 className="font-display text-xl font-medium text-tv-fg sm:text-2xl">{title}</h3>
+                    <p className="mt-2 max-w-md leading-relaxed text-tv-muted">{desc}</p>
                   </div>
                 </FadeIn>
               ))}
             </ul>
             <Link
               to="/safety"
-              className="mt-8 inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#38BDF8]"
+              className="mt-8 inline-flex items-center gap-1.5 font-semibold text-tv-fg hover:text-tv-accent"
               data-testid="learn-more-safety-button"
             >
               Read our full safety protocol <ArrowUpRight className="h-4 w-4" />
@@ -181,7 +181,7 @@ const Home = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader lines={['From the trail']}>
             <p>Photographs from recent departures.</p>
-            <Link to="/gallery" className="mt-4 inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#38BDF8]">
+            <Link to="/gallery" className="mt-4 inline-flex items-center gap-1.5 font-semibold text-tv-fg hover:text-tv-accent">
               Open the gallery <ArrowUpRight className="h-4 w-4" />
             </Link>
           </SectionHeader>
@@ -194,7 +194,7 @@ const Home = () => {
         <div className="mx-auto max-w-7xl">
           <SectionHeader lines={['In their words']}>
             <p>Rated 4.9 by trekkers who came back down.</p>
-            <Link to="/reviews" className="mt-4 inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#38BDF8]">
+            <Link to="/reviews" className="mt-4 inline-flex items-center gap-1.5 font-semibold text-tv-fg hover:text-tv-accent">
               Read all reviews <ArrowUpRight className="h-4 w-4" />
             </Link>
           </SectionHeader>
@@ -207,7 +207,7 @@ const Home = () => {
         <section className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionHeader lines={['Trek guides']}>
-              <Link to="/blog" className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#38BDF8]" data-testid="view-all-guides-button">
+              <Link to="/blog" className="inline-flex items-center gap-1.5 font-semibold text-tv-fg hover:text-tv-accent" data-testid="view-all-guides-button">
                 View all guides <ArrowUpRight className="h-4 w-4" />
               </Link>
             </SectionHeader>
@@ -217,8 +217,8 @@ const Home = () => {
                   <div className="aspect-[4/3] overflow-hidden rounded-3xl">
                     <img src={post.image} alt={post.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
-                  <p className="mt-4 text-sm text-[#94A3B8]">{post.category}</p>
-                  <h3 className="mt-1 font-display text-xl font-medium text-white group-hover:text-[#38BDF8]">{post.title}</h3>
+                  <p className="mt-4 text-sm text-tv-muted">{post.category}</p>
+                  <h3 className="mt-1 font-display text-xl font-medium text-tv-fg group-hover:text-tv-accent">{post.title}</h3>
                 </Link>
               ))}
             </div>
@@ -236,16 +236,16 @@ const Home = () => {
             alt=""
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/60 to-[#020617]/70" />
+          <div className="absolute inset-0 bg-gradient-to-t from-tv-bg via-tv-bg/60 to-tv-bg/70" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <RevealHeading
             lines={['Ready to walk', 'above the clouds?']}
-            className="font-display text-5xl font-medium leading-[1] tracking-tight text-white sm:text-6xl lg:text-7xl"
+            className="font-display text-5xl font-medium leading-[1] tracking-tight text-tv-fg sm:text-6xl lg:text-7xl"
           />
           <FadeIn delay={0.2}>
-            <p className="mx-auto mt-6 max-w-xl text-lg text-white/75">
+            <p className="mx-auto mt-6 max-w-xl text-lg text-tv-fg/75">
               Pick a departure, pay securely with Razorpay, and get your confirmation by email the same minute.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">

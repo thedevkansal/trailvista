@@ -6,11 +6,11 @@ import PageHeader from '../components/PageHeader';
 import { FadeIn, EASE_OUT } from '../components/motion';
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-[#071827] px-4 text-[15px] text-white placeholder:text-[#94A3B8]/60 hover:border-white/20 focus:border-[#38BDF8] focus:outline-none';
+  'w-full rounded-xl border border-tv-fg/10 bg-tv-surface px-4 text-[15px] text-tv-fg placeholder:text-tv-muted/60 hover:border-tv-fg/20 focus:border-tv-accent focus:outline-none';
 
 const Field = ({ label, id, children }) => (
   <div>
-    <label htmlFor={id} className="mb-2 block text-sm font-medium text-white">
+    <label htmlFor={id} className="mb-2 block text-sm font-medium text-tv-fg">
       {label}
     </label>
     {children}
@@ -73,21 +73,21 @@ const Contact = () => {
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
           {/* Contact details */}
           <FadeIn className="lg:col-span-4">
-            <dl className="border-t border-white/10">
+            <dl className="border-t border-tv-fg/10">
               {CHANNELS.map((c) => (
-                <div key={c.label} className="border-b border-white/10 py-6">
-                  <dt className="text-sm text-[#94A3B8]">{c.label}</dt>
+                <div key={c.label} className="border-b border-tv-fg/10 py-6">
+                  <dt className="text-sm text-tv-muted">{c.label}</dt>
                   <dd className="mt-1">
-                    <a href={c.href} className="tv-num break-words font-display text-xl font-medium text-white hover:text-[#38BDF8] sm:text-2xl">
+                    <a href={c.href} className="tv-num break-words font-display text-xl font-medium text-tv-fg hover:text-tv-accent sm:text-2xl">
                       {c.value}
                     </a>
-                    <p className="mt-1 text-sm text-[#94A3B8]">{c.note}</p>
+                    <p className="mt-1 text-sm text-tv-muted">{c.note}</p>
                   </dd>
                 </div>
               ))}
-              <div className="border-b border-white/10 py-6">
-                <dt className="text-sm text-[#94A3B8]">Office</dt>
-                <dd className="mt-1 text-white">
+              <div className="border-b border-tv-fg/10 py-6">
+                <dt className="text-sm text-tv-muted">Office</dt>
+                <dd className="mt-1 text-tv-fg">
                   123 Mountain Road
                   <br />
                   Dehradun, Uttarakhand 248001
@@ -100,7 +100,7 @@ const Contact = () => {
               href="https://wa.me/919876543210"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#38BDF8]"
+              className="mt-6 inline-flex items-center gap-1.5 font-semibold text-tv-fg hover:text-tv-accent"
               data-testid="contact-whatsapp-button"
             >
               Chat on WhatsApp <ArrowUpRight className="h-4 w-4" />
@@ -219,14 +219,14 @@ const Contact = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: EASE_OUT }}
-                className="rounded-[28px] border border-white/10 bg-[#071827] p-8 sm:p-12"
+                className="rounded-[28px] border border-tv-fg/10 bg-tv-surface p-8 sm:p-12"
                 role="status"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-400/15">
                   <Check className="h-6 w-6 text-emerald-400" />
                 </span>
-                <h2 className="mt-6 font-display text-3xl font-medium tracking-tight text-white">Message sent</h2>
-                <p className="mt-3 max-w-md text-lg text-[#94A3B8]">
+                <h2 className="mt-6 font-display text-3xl font-medium tracking-tight text-tv-fg">Message sent</h2>
+                <p className="mt-3 max-w-md text-lg text-tv-muted">
                   Thanks for writing. Someone from the trek team will get back to you within 24 hours.
                 </p>
               </motion.div>

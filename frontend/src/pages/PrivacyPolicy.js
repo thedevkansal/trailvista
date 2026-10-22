@@ -35,7 +35,7 @@ const PrivacyPolicy = () => (
       Questions or requests about your data? Write to{' '}
       <a
         href="mailto:privacy@trailvista.com"
-        className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white"
+        className="font-semibold text-tv-fg underline decoration-tv-fg/30 underline-offset-4 hover:decoration-tv-fg"
       >
         privacy@trailvista.com
       </a>

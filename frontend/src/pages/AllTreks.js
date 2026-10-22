@@ -178,10 +178,10 @@ const AllTreks = () => {
   ];
 
   const selectClass =
-    'h-11 w-full cursor-pointer appearance-none rounded-xl border border-white/10 bg-[#020617] pl-4 pr-10 text-sm text-white hover:border-white/20 focus:border-[#38BDF8] focus:outline-none';
+    'h-11 w-full cursor-pointer appearance-none rounded-xl border border-tv-fg/10 bg-tv-bg pl-4 pr-10 text-sm text-tv-fg hover:border-tv-fg/20 focus:border-tv-accent focus:outline-none';
 
   return (
-    <div className="min-h-screen pt-32 pb-24 bg-[#020617] text-white">
+    <div className="min-h-screen pt-32 pb-24 bg-tv-bg text-tv-fg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <PageHeader lines={['Every trek,', 'every season']}>
           <p>
@@ -200,20 +200,20 @@ const AllTreks = () => {
             <SlidersHorizontal className="h-4 w-4" />
             {showFilters ? 'Hide filters' : 'Filters'}
             {activeCount > 0 && (
-              <span className="tv-num flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#F2A65A] px-1.5 text-xs font-bold text-[#1A1208]">
+              <span className="tv-num flex h-5 min-w-[20px] items-center justify-center rounded-full bg-alpenglow px-1.5 text-xs font-bold text-alpenglow-ink">
                 {activeCount}
               </span>
             )}
           </button>
 
           <div className="flex items-center gap-3">
-            <label htmlFor="sort-select" className="flex-shrink-0 text-sm text-[#94A3B8]">Sort by</label>
+            <label htmlFor="sort-select" className="flex-shrink-0 text-sm text-tv-muted">Sort by</label>
             <div className="relative w-full sm:w-56">
               <select
                 id="sort-select"
                 value={sortBy}
                 onChange={(e) => handleSortChange(e.target.value)}
-                className={`${selectClass} rounded-full bg-[#071827]`}
+                className={`${selectClass} rounded-full bg-tv-surface`}
                 data-testid="sort-select"
               >
                 <option value="popular">Most popular</option>
@@ -221,7 +221,7 @@ const AllTreks = () => {
                 <option value="price-high">Price, high to low</option>
                 <option value="duration">Shortest first</option>
               </select>
-              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-tv-muted" />
             </div>
           </div>
         </div>
@@ -236,11 +236,11 @@ const AllTreks = () => {
               transition={{ duration: 0.4, ease: EASE_OUT }}
               className="mb-8 overflow-hidden"
             >
-              <div className="rounded-3xl border border-white/10 bg-[#071827] p-5 sm:p-6">
+              <div className="rounded-3xl border border-tv-fg/10 bg-tv-surface p-5 sm:p-6">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
                   {FILTER_FIELDS.map((field) => (
                     <div key={field.name}>
-                      <label htmlFor={`filter-${field.name}`} className="mb-2 block text-sm font-medium text-white">
+                      <label htmlFor={`filter-${field.name}`} className="mb-2 block text-sm font-medium text-tv-fg">
                         {field.label}
                       </label>
                       <div className="relative">
@@ -256,7 +256,7 @@ const AllTreks = () => {
                             <option key={value} value={value}>{text}</option>
                           ))}
                         </select>
-                        <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+                        <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-tv-muted" />
                       </div>
                     </div>
                   ))}
@@ -280,8 +280,8 @@ const AllTreks = () => {
 
         {/* Results info */}
         {filteredTreks.length > 0 && (
-          <p className="mb-6 text-sm text-[#94A3B8]" aria-live="polite">
-            <span className="tv-num font-semibold text-white">{filteredTreks.length}</span>{' '}
+          <p className="mb-6 text-sm text-tv-muted" aria-live="polite">
+            <span className="tv-num font-semibold text-tv-fg">{filteredTreks.length}</span>{' '}
             {filteredTreks.length === 1 ? 'trek' : 'treks'}
             {activeCount > 0 ? ' match your filters' : ' open for booking'}
           </p>
@@ -300,10 +300,10 @@ const AllTreks = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE_OUT }}
-            className="rounded-3xl border border-dashed border-white/20 p-8 sm:p-12"
+            className="rounded-3xl border border-dashed border-tv-fg/20 p-8 sm:p-12"
           >
-            <h2 className="font-display text-3xl font-medium tracking-tight text-white">No treks match those filters</h2>
-            <p className="mt-3 max-w-md text-[#94A3B8]">
+            <h2 className="font-display text-3xl font-medium tracking-tight text-tv-fg">No treks match those filters</h2>
+            <p className="mt-3 max-w-md text-tv-muted">
               Try a wider budget, a different season or a longer trip. Or clear everything and start again.
             </p>
             <button onClick={clearAllFilters} className="tv-btn-primary mt-8 h-12 px-7 text-sm">

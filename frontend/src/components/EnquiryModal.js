@@ -5,11 +5,11 @@ import { submitEnquiry, upcomingMonths } from '../lib/enquiryService';
 import { EASE_OUT } from './motion';
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-[#020617] px-4 text-[15px] text-white placeholder:text-[#94A3B8]/60 hover:border-white/20 focus:border-[#38BDF8] focus:outline-none';
+  'w-full rounded-xl border border-tv-fg/10 bg-tv-bg px-4 text-[15px] text-tv-fg placeholder:text-tv-muted/60 hover:border-tv-fg/20 focus:border-tv-accent focus:outline-none';
 
 const Field = ({ label, id, children }) => (
   <div>
-    <label htmlFor={id} className="mb-2 block text-sm font-medium text-white">
+    <label htmlFor={id} className="mb-2 block text-sm font-medium text-tv-fg">
       {label}
     </label>
     {children}
@@ -80,7 +80,7 @@ const EnquiryModal = ({ isOpen, onClose, trekName = '' }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-end justify-center bg-[#020617]/80 p-0 backdrop-blur-md sm:items-center sm:p-4"
+          className="fixed inset-0 z-[100] flex items-end justify-center bg-tv-bg/80 p-0 backdrop-blur-md sm:items-center sm:p-4"
           onClick={onClose}
         >
           <motion.div
@@ -92,16 +92,16 @@ const EnquiryModal = ({ isOpen, onClose, trekName = '' }) => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="enquiry-title"
-            className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-[28px] border border-white/10 bg-[#071827] p-6 sm:rounded-[28px] sm:p-8"
+            className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-[28px] border border-tv-fg/10 bg-tv-surface p-6 sm:rounded-[28px] sm:p-8"
           >
             {!showSuccess ? (
               <>
                 <div className="mb-6 flex items-start justify-between gap-4">
                   <div>
-                    <h2 id="enquiry-title" className="font-display text-3xl font-medium tracking-tight text-white">
+                    <h2 id="enquiry-title" className="font-display text-3xl font-medium tracking-tight text-tv-fg">
                       Ask about this trek
                     </h2>
-                    {trekName && <p className="mt-1 text-[#94A3B8]">{trekName}</p>}
+                    {trekName && <p className="mt-1 text-tv-muted">{trekName}</p>}
                   </div>
                   <button
                     onClick={onClose}
@@ -241,8 +241,8 @@ const EnquiryModal = ({ isOpen, onClose, trekName = '' }) => {
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-400/15">
                   <Check className="h-6 w-6 text-emerald-400" />
                 </span>
-                <h3 className="mt-6 font-display text-3xl font-medium tracking-tight text-white">Enquiry sent</h3>
-                <p className="mt-2 text-[#94A3B8]">We’ll get back to you within 24 hours.</p>
+                <h3 className="mt-6 font-display text-3xl font-medium tracking-tight text-tv-fg">Enquiry sent</h3>
+                <p className="mt-2 text-tv-muted">We’ll get back to you within 24 hours.</p>
               </motion.div>
             )}
           </motion.div>

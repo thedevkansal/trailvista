@@ -50,13 +50,13 @@ export const SeasonPanels = () => {
               />
               <div
                 className={`absolute inset-0 transition-colors duration-700 ${
-                  open ? 'bg-gradient-to-t from-[#020617]/90 via-[#020617]/20 to-transparent' : 'bg-[#020617]/55'
+                  open ? 'bg-gradient-to-t from-tv-bg/90 via-tv-bg/20 to-transparent' : 'bg-tv-bg/55'
                 }`}
               />
 
               {/* Collapsed label */}
               <span
-                className={`absolute bottom-8 left-1/2 origin-center -translate-x-1/2 whitespace-nowrap font-display text-lg font-medium text-white transition-opacity duration-300 [writing-mode:vertical-rl] rotate-180 ${
+                className={`absolute bottom-8 left-1/2 origin-center -translate-x-1/2 whitespace-nowrap font-display text-lg font-medium text-tv-fg transition-opacity duration-300 [writing-mode:vertical-rl] rotate-180 ${
                   open ? 'opacity-0' : 'opacity-100 delay-200'
                 }`}
               >
@@ -69,18 +69,18 @@ export const SeasonPanels = () => {
                   open ? 'translate-y-0 opacity-100 delay-200' : 'pointer-events-none translate-y-4 opacity-0'
                 }`}
               >
-                <p className="text-sm text-white/70">
+                <p className="text-sm text-tv-fg/70">
                   <span className="tv-num">{list.length}</span> {list.length === 1 ? 'trek' : 'treks'}
                 </p>
-                <h3 className="mt-1 font-display text-4xl font-medium tracking-tight text-white">{s.title}</h3>
-                <p className="mt-3 max-w-sm text-white/80">{s.blurb}</p>
+                <h3 className="mt-1 font-display text-4xl font-medium tracking-tight text-tv-fg">{s.title}</h3>
+                <p className="mt-3 max-w-sm text-tv-fg/80">{s.blurb}</p>
                 <div className="mt-6 flex flex-wrap items-center gap-2">
                   {list.slice(0, 3).map((t) => (
-                    <span key={t.id} className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-white backdrop-blur-md">
+                    <span key={t.id} className="rounded-full border border-tv-fg/20 bg-tv-fg/10 px-3 py-1 text-xs text-tv-fg backdrop-blur-md">
                       {t.name.replace(/ (Trek|Expedition)$/, '')}
                     </span>
                   ))}
-                  <span className="ml-1 inline-flex items-center gap-1 text-sm font-semibold text-white">
+                  <span className="ml-1 inline-flex items-center gap-1 text-sm font-semibold text-tv-fg">
                     See all <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
@@ -97,15 +97,15 @@ export const SeasonPanels = () => {
           return (
             <Link key={s.id} to={s.to} className="tv-cinematic relative flex h-28 items-end overflow-hidden rounded-2xl p-5">
               <img src={trekById[s.image]?.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#020617]/85 to-[#020617]/20" />
+              <div className="absolute inset-0 bg-gradient-to-r from-tv-bg/85 to-tv-bg/20" />
               <div className="relative flex w-full items-end justify-between">
                 <div>
-                  <h3 className="font-display text-xl font-medium text-white">{s.title}</h3>
-                  <p className="text-sm text-white/70">
+                  <h3 className="font-display text-xl font-medium text-tv-fg">{s.title}</h3>
+                  <p className="text-sm text-tv-fg/70">
                     {list.length} {list.length === 1 ? 'trek' : 'treks'}
                   </p>
                 </div>
-                <ArrowUpRight className="h-5 w-5 text-white" />
+                <ArrowUpRight className="h-5 w-5 text-tv-fg" />
               </div>
             </Link>
           );
@@ -169,7 +169,7 @@ export const ReviewSpotlight = ({ reviews }) => {
           {[...Array(5)].map((_, i) => (
             <Star
               key={i}
-              className={`h-4 w-4 ${i < review.rating ? 'fill-[#F2A65A] text-[#F2A65A]' : 'text-white/20'}`}
+              className={`h-4 w-4 ${i < review.rating ? 'fill-alpenglow text-alpenglow' : 'text-tv-fg/20'}`}
             />
           ))}
         </div>
@@ -181,14 +181,14 @@ export const ReviewSpotlight = ({ reviews }) => {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.45, ease: EASE_OUT }}
           >
-            <blockquote className="font-display text-2xl font-medium leading-[1.25] tracking-tight text-white sm:text-3xl lg:text-[40px]">
+            <blockquote className="font-display text-2xl font-medium leading-[1.25] tracking-tight text-tv-fg sm:text-3xl lg:text-[40px]">
               “{review.review}”
             </blockquote>
             <figcaption className="mt-8 flex items-center gap-4">
               <img src={review.image} alt="" className="h-12 w-12 rounded-full object-cover" />
               <div>
-                <p className="font-semibold text-white">{review.name}</p>
-                <p className="text-sm text-[#94A3B8]">
+                <p className="font-semibold text-tv-fg">{review.name}</p>
+                <p className="text-sm text-tv-muted">
                   {review.trek},{' '}
                   {new Date(review.date).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}
                 </p>
@@ -207,7 +207,7 @@ export const ReviewSpotlight = ({ reviews }) => {
                 onClick={() => setIndex(i)}
                 aria-current={i === index}
                 className={`flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition-colors ${
-                  i === index ? 'bg-white/[0.06]' : 'hover:bg-white/[0.03]'
+                  i === index ? 'bg-tv-fg/[0.06]' : 'hover:bg-tv-fg/[0.03]'
                 }`}
               >
                 <img
@@ -216,10 +216,10 @@ export const ReviewSpotlight = ({ reviews }) => {
                   className={`h-9 w-9 rounded-full object-cover transition ${i === index ? '' : 'opacity-50 grayscale'}`}
                 />
                 <span className="min-w-0">
-                  <span className={`block truncate text-sm font-semibold ${i === index ? 'text-white' : 'text-[#94A3B8]'}`}>
+                  <span className={`block truncate text-sm font-semibold ${i === index ? 'text-tv-fg' : 'text-tv-muted'}`}>
                     {r.name}
                   </span>
-                  <span className="block truncate text-xs text-[#94A3B8]">{r.trek}</span>
+                  <span className="block truncate text-xs text-tv-muted">{r.trek}</span>
                 </span>
               </button>
             </li>
@@ -243,8 +243,8 @@ export const SectionHeader = ({ lines, children, className = '' }) => (
   <div className={`mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between md:gap-12 ${className}`}>
     <RevealHeading
       lines={lines}
-      className="font-display text-4xl font-medium leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl"
+      className="font-display text-4xl font-medium leading-[1.02] tracking-tight text-tv-fg sm:text-5xl lg:text-6xl"
     />
-    {children && <div className="max-w-sm text-[#94A3B8] md:pb-2">{children}</div>}
+    {children && <div className="max-w-sm text-tv-muted md:pb-2">{children}</div>}
   </div>
 );

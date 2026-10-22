@@ -27,11 +27,11 @@ const Expeditions = () => {
         {/* Requirements */}
         <dl className="mb-16 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {REQUIREMENTS.map((r, i) => (
-            <FadeIn key={r.title} delay={0.06 * i} className="border-t border-white/10 pt-6">
-              <dt className="tv-num font-display text-sm font-medium text-[#94A3B8]">0{i + 1}</dt>
+            <FadeIn key={r.title} delay={0.06 * i} className="border-t border-tv-fg/10 pt-6">
+              <dt className="tv-num font-display text-sm font-medium text-tv-muted">0{i + 1}</dt>
               <dd className="mt-3">
-                <p className="font-display text-xl font-medium text-white">{r.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">{r.desc}</p>
+                <p className="font-display text-xl font-medium text-tv-fg">{r.title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-tv-muted">{r.desc}</p>
               </dd>
             </FadeIn>
           ))}
@@ -52,13 +52,13 @@ const Expeditions = () => {
         </div>
 
         {/* Call to action */}
-        <div className="mt-20 grid grid-cols-1 gap-8 rounded-[28px] border border-white/10 bg-[#071827] p-8 sm:p-12 lg:grid-cols-12 lg:items-end">
+        <div className="mt-20 grid grid-cols-1 gap-8 rounded-[28px] border border-tv-fg/10 bg-tv-surface p-8 sm:p-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <RevealHeading
               lines={['Ready for the climb?']}
-              className="font-display text-4xl font-medium leading-[1.02] tracking-tight text-white sm:text-5xl"
+              className="font-display text-4xl font-medium leading-[1.02] tracking-tight text-tv-fg sm:text-5xl"
             />
-            <p className="mt-4 max-w-xl text-[#94A3B8]">
+            <p className="mt-4 max-w-xl text-tv-muted">
               Our expedition team will guide you through preparation, training and the climb itself.
             </p>
           </div>

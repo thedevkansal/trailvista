@@ -27,16 +27,16 @@ const SearchBar = ({ onSearch }) => {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="bg-[#071827] border border-white/10 rounded-3xl p-6 sm:p-7"
+      className="bg-tv-surface border border-tv-fg/10 rounded-3xl p-6 sm:p-7"
     >
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
         <div>
-          <label className="text-[#94A3B8] text-sm mb-2 block">Destination</label>
+          <label className="text-tv-muted text-sm mb-2 block">Destination</label>
           <select
             name="destination"
             value={filters.destination}
             onChange={handleChange}
-            className="w-full bg-[#020617] border border-white/10 rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:border-[#38BDF8]"
+            className="w-full bg-tv-bg border border-tv-fg/10 rounded-lg px-4 py-2 text-tv-fg text-sm focus:outline-none focus:border-tv-accent"
             data-testid="search-destination-select"
           >
             <option value="">All</option>
@@ -48,12 +48,12 @@ const SearchBar = ({ onSearch }) => {
         </div>
 
         <div>
-          <label className="text-[#94A3B8] text-sm mb-2 block">Month</label>
+          <label className="text-tv-muted text-sm mb-2 block">Month</label>
           <select
             name="month"
             value={filters.month}
             onChange={handleChange}
-            className="w-full bg-[#020617] border border-white/10 rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:border-[#38BDF8]"
+            className="w-full bg-tv-bg border border-tv-fg/10 rounded-lg px-4 py-2 text-tv-fg text-sm focus:outline-none focus:border-tv-accent"
             data-testid="search-month-select"
           >
             <option value="">Any Month</option>
@@ -73,12 +73,12 @@ const SearchBar = ({ onSearch }) => {
         </div>
 
         <div>
-          <label className="text-[#94A3B8] text-sm mb-2 block">Difficulty</label>
+          <label className="text-tv-muted text-sm mb-2 block">Difficulty</label>
           <select
             name="difficulty"
             value={filters.difficulty}
             onChange={handleChange}
-            className="w-full bg-[#020617] border border-white/10 rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:border-[#38BDF8]"
+            className="w-full bg-tv-bg border border-tv-fg/10 rounded-lg px-4 py-2 text-tv-fg text-sm focus:outline-none focus:border-tv-accent"
             data-testid="search-difficulty-select"
           >
             <option value="">All Levels</option>
@@ -89,12 +89,12 @@ const SearchBar = ({ onSearch }) => {
         </div>
 
         <div>
-          <label className="text-[#94A3B8] text-sm mb-2 block">Duration</label>
+          <label className="text-tv-muted text-sm mb-2 block">Duration</label>
           <select
             name="duration"
             value={filters.duration}
             onChange={handleChange}
-            className="w-full bg-[#020617] border border-white/10 rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:border-[#38BDF8]"
+            className="w-full bg-tv-bg border border-tv-fg/10 rounded-lg px-4 py-2 text-tv-fg text-sm focus:outline-none focus:border-tv-accent"
             data-testid="search-duration-select"
           >
             <option value="">Any Duration</option>
@@ -105,12 +105,12 @@ const SearchBar = ({ onSearch }) => {
         </div>
 
         <div>
-          <label className="text-[#94A3B8] text-sm mb-2 block">Budget</label>
+          <label className="text-tv-muted text-sm mb-2 block">Budget</label>
           <select
             name="budget"
             value={filters.budget}
             onChange={handleChange}
-            className="w-full bg-[#020617] border border-white/10 rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:border-[#38BDF8]"
+            className="w-full bg-tv-bg border border-tv-fg/10 rounded-lg px-4 py-2 text-tv-fg text-sm focus:outline-none focus:border-tv-accent"
             data-testid="search-budget-select"
           >
             <option value="">Any Budget</option>

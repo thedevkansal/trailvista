@@ -32,7 +32,7 @@ function App() {
     <ThemeProvider>
       <AuthProvider>
         <BrowserRouter>
-          <div className="App tv-app min-h-screen bg-[#020617]">
+          <div className="App tv-app min-h-screen bg-tv-bg">
             <Navbar />
             <Routes>
               <Route path="/" element={<Home />} />

@@ -60,22 +60,22 @@ const AffiliationsStrip = ({ showHeader = true, compact = false }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {showHeader && (
           <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <h2 className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display text-3xl font-medium tracking-tight text-tv-fg sm:text-4xl">
               Registered and recognised
             </h2>
-            <p className="max-w-sm text-[#94A3B8]">The bodies that license and audit how we run treks.</p>
+            <p className="max-w-sm text-tv-muted">The bodies that license and audit how we run treks.</p>
           </div>
         )}
 
-        <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-tv-fg/10 bg-tv-fg/10 sm:grid-cols-2 lg:grid-cols-4">
           {affiliations.map((aff) => (
-            <li key={aff.name} className="flex items-center gap-4 bg-[#020617] p-5">
+            <li key={aff.name} className="flex items-center gap-4 bg-tv-bg p-5">
               <span className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl bg-white p-2">
                 <img src={aff.src} alt="" className="max-h-full max-w-full object-contain" />
               </span>
               <span className="min-w-0">
-                <span className="block text-sm font-semibold leading-snug text-white">{aff.name}</span>
-                <span className="mt-0.5 block text-xs text-[#94A3B8]">{aff.sub}</span>
+                <span className="block text-sm font-semibold leading-snug text-tv-fg">{aff.name}</span>
+                <span className="mt-0.5 block text-xs text-tv-muted">{aff.sub}</span>
               </span>
             </li>
           ))}
@@ -83,13 +83,13 @@ const AffiliationsStrip = ({ showHeader = true, compact = false }) => {
 
         {/* Corporate groups */}
         <div className="mt-20 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <h3 className="font-display text-2xl font-medium tracking-tight text-white sm:text-3xl">
+          <h3 className="font-display text-2xl font-medium tracking-tight text-tv-fg sm:text-3xl">
             Teams that have trekked with us
           </h3>
-          <p className="text-[#94A3B8]">500+ company offsites across India and beyond.</p>
+          <p className="text-tv-muted">500+ company offsites across India and beyond.</p>
         </div>
 
-        <div className="relative mt-8 overflow-hidden border-y border-white/10 py-8 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+        <div className="relative mt-8 overflow-hidden border-y border-tv-fg/10 py-8 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
           <Marquee gradient={false} speed={32} pauseOnHover>
             {corporates.map((c) => (
               <div key={c.name} className="mx-10 flex h-10 w-28 items-center justify-center" title={c.name}>
@@ -102,7 +102,7 @@ const AffiliationsStrip = ({ showHeader = true, compact = false }) => {
             ))}
           </Marquee>
         </div>
-        <p className="mt-4 text-xs text-[#94A3B8]">
+        <p className="mt-4 text-xs text-tv-muted">
           Logos shown for representational purposes. Brand names property of respective owners.
         </p>
       </div>

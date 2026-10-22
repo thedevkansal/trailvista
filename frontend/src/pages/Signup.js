@@ -121,7 +121,7 @@ const Signup = () => {
     <button
       type="button"
       onClick={() => setShown(!shown)}
-      className="flex h-9 w-9 items-center justify-center rounded-full text-[#94A3B8] hover:bg-white/5 hover:text-white"
+      className="flex h-9 w-9 items-center justify-center rounded-full text-tv-muted hover:bg-tv-fg/5 hover:text-tv-fg"
       aria-label={shown ? 'Hide password' : 'Show password'}
     >
       {shown ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -151,7 +151,7 @@ const Signup = () => {
           <Link
             to="/login"
             state={{ from: redirectPath }}
-            className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-[#38BDF8]"
+            className="font-semibold text-tv-fg underline decoration-tv-fg/30 underline-offset-4 hover:decoration-tv-accent"
           >
             Sign in
           </Link>
@@ -229,7 +229,7 @@ const Signup = () => {
         </div>
 
         <div>
-          <label htmlFor="signup-style" className="mb-2 block text-sm font-medium text-white">
+          <label htmlFor="signup-style" className="mb-2 block text-sm font-medium text-tv-fg">
             How do you like to travel? (optional)
           </label>
           <div className="relative">
@@ -238,7 +238,7 @@ const Signup = () => {
               value={travelStyle}
               onChange={(e) => setTravelStyle(e.target.value)}
               disabled={loading}
-              className="h-12 w-full cursor-pointer appearance-none rounded-xl border border-white/10 bg-[#071827] pl-4 pr-10 text-[15px] text-white hover:border-white/20 disabled:opacity-50"
+              className="h-12 w-full cursor-pointer appearance-none rounded-xl border border-tv-fg/10 bg-tv-surface pl-4 pr-10 text-[15px] text-tv-fg hover:border-tv-fg/20 disabled:opacity-50"
               data-testid="signup-travelstyle-select"
             >
               <option value="">Choose one</option>
@@ -248,7 +248,7 @@ const Signup = () => {
               <option value="Solo">Solo</option>
               <option value="Premium">Premium comfort</option>
             </select>
-            <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+            <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-tv-muted" />
           </div>
         </div>
 

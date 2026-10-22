@@ -40,7 +40,7 @@ const Categories = () => {
     return (
       <div className="min-h-screen pt-32 pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link to="/categories" className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#94A3B8] hover:text-white">
+          <Link to="/categories" className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-tv-muted hover:text-tv-fg">
             All categories
           </Link>
           <PageHeader lines={[category?.name || 'Treks']}>
@@ -58,9 +58,9 @@ const Categories = () => {
           </div>
 
           {categoryTreks.length === 0 && (
-            <div className="rounded-3xl border border-dashed border-white/20 p-8 sm:p-10">
-              <h2 className="font-display text-2xl font-medium text-white">Nothing here yet</h2>
-              <p className="mt-2 max-w-md text-[#94A3B8]">We haven’t scheduled treks in this category for the season. Every other route is open for booking.</p>
+            <div className="rounded-3xl border border-dashed border-tv-fg/20 p-8 sm:p-10">
+              <h2 className="font-display text-2xl font-medium text-tv-fg">Nothing here yet</h2>
+              <p className="mt-2 max-w-md text-tv-muted">We haven’t scheduled treks in this category for the season. Every other route is open for booking.</p>
               <Link to="/treks" className="tv-btn-primary mt-8 h-11 px-6 text-sm">
                 Browse all treks
               </Link>
@@ -87,7 +87,7 @@ const Categories = () => {
               <FadeIn key={category.id} delay={0.05 * (index % 4)}>
                 <Link
                   to={`/categories/${category.id}`}
-                  className="tv-cinematic group relative flex h-56 flex-col justify-end overflow-hidden rounded-3xl bg-[#071827] p-5 sm:h-72"
+                  className="tv-cinematic group relative flex h-56 flex-col justify-end overflow-hidden rounded-3xl bg-tv-surface p-5 sm:h-72"
                 >
                   {cover ? (
                     <>
@@ -97,17 +97,17 @@ const Categories = () => {
                         loading="lazy"
                         className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/90 via-[#020617]/30 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-tv-bg/90 via-tv-bg/30 to-transparent" />
                     </>
                   ) : (
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#0B2A44] to-[#020617]">
-                      <IconComponent className="absolute right-5 top-5 h-8 w-8 text-white/30" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-tv-surface to-tv-bg">
+                      <IconComponent className="absolute right-5 top-5 h-8 w-8 text-tv-fg/30" />
                     </div>
                   )}
                   <div className="relative flex items-end justify-between gap-3">
                     <div>
-                      <h2 className="font-display text-2xl font-medium tracking-tight text-white">{category.name}</h2>
-                      <p className="mt-1 text-sm text-white/70">
+                      <h2 className="font-display text-2xl font-medium tracking-tight text-tv-fg">{category.name}</h2>
+                      <p className="mt-1 text-sm text-tv-fg/70">
                         {list.length > 0 ? (
                           <>
                             <span className="tv-num">{list.length}</span> {list.length === 1 ? 'trek' : 'treks'}
@@ -117,7 +117,7 @@ const Categories = () => {
                         )}
                       </p>
                     </div>
-                    <ArrowUpRight className="h-5 w-5 flex-shrink-0 text-white transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRight className="h-5 w-5 flex-shrink-0 text-tv-fg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </div>
                 </Link>
               </FadeIn>

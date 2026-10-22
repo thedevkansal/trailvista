@@ -7,32 +7,30 @@
 
 /* =========================================================
    THEME TOKENS
-   Dark = cinematic navy. Light = sky blue palette.
+   Space-separated RGB channels so Tailwind's tv-* colours
+   support opacity (bg-tv-fg/10). Light = warm stone and pine
+   (the default). Dark = pine night. Photo zones (.tv-hero-zone,
+   .tv-cinematic) always use the dark set so text stays light
+   on imagery in either mode.
    ========================================================= */
-:root {
-    --tv-bg: #020617;
-    --tv-surface: #071827;
-    --tv-text: #F8FAFC;
-    --tv-text-secondary: #94A3B8;
-    
-    /* Premium visual shadow tokens */
-    --tv-shadow-sm: 0 2px 8px -1px rgba(2, 6, 23, 0.3), 0 1px 3px -1px rgba(2, 6, 23, 0.2);
-    --tv-shadow-md: 0 4px 20px -2px rgba(2, 6, 23, 0.4), 0 2px 8px -2px rgba(2, 6, 23, 0.3);
-    --tv-shadow-lg: 0 10px 30px -10px rgba(2, 6, 23, 0.6), 0 2px 12px -4px rgba(2, 6, 23, 0.4);
-    --tv-shadow-xl: 0 20px 50px -12px rgba(2, 6, 23, 0.7), 0 4px 20px -6px rgba(2, 6, 23, 0.5);
+:root,
+.tv-hero-zone,
+.tv-cinematic {
+    --tv-bg: 14 19 17;          /* #0E1311 */
+    --tv-surface: 23 30 27;     /* #171E1B */
+    --tv-fg: 243 240 234;       /* #F3F0EA */
+    --tv-muted: 161 168 159;    /* #A1A89F */
+    --tv-accent: 143 191 160;   /* #8FBFA0 sage */
+    --tv-on-accent: 14 19 17;
 }
 
 .light-mode {
-    --tv-bg: #E0F2FE;
-    --tv-surface: #F0F9FF;
-    --tv-text: #0C4A6E;
-    --tv-text-secondary: #0369A1;
-    
-    /* Light mode shadow tokens */
-    --tv-shadow-sm: 0 2px 8px -1px rgba(12, 74, 110, 0.08), 0 1px 3px -1px rgba(12, 74, 110, 0.04);
-    --tv-shadow-md: 0 4px 20px -2px rgba(12, 74, 110, 0.12), 0 2px 8px -2px rgba(12, 74, 110, 0.08);
-    --tv-shadow-lg: 0 10px 30px -10px rgba(12, 74, 110, 0.18), 0 2px 12px -4px rgba(12, 74, 110, 0.12);
-    --tv-shadow-xl: 0 20px 50px -12px rgba(12, 74, 110, 0.22), 0 4px 20px -6px rgba(12, 74, 110, 0.15);
+    --tv-bg: 245 241 234;       /* #F5F1EA stone */
+    --tv-surface: 255 253 249;  /* #FFFDF9 */
+    --tv-fg: 28 36 32;          /* #1C2420 */
+    --tv-muted: 92 101 95;      /* #5C655F */
+    --tv-accent: 47 93 78;      /* #2F5D4E pine */
+    --tv-on-accent: 255 255 255;
 }
 
 body {
@@ -40,8 +38,8 @@ body {
     font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: var(--tv-bg);
-    color: var(--tv-text);
+    background-color: rgb(var(--tv-bg));
+    color: rgb(var(--tv-fg));
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -51,28 +49,28 @@ code {
 
 @layer base {
     :root {
-        --background: 222.2 84% 4.9%;
-        --foreground: 210 40% 98%;
-        --card: 222.2 84% 4.9%;
-        --card-foreground: 210 40% 98%;
-        --popover: 222.2 84% 4.9%;
-        --popover-foreground: 210 40% 98%;
-        --primary: 199 89% 48%;
-        --primary-foreground: 222.2 47% 11%;
-        --secondary: 217.2 91% 60%;
-        --secondary-foreground: 222.2 47% 11%;
-        --muted: 217.2 32% 17%;
-        --muted-foreground: 215 20% 65%;
-        --accent: 24 95% 53%;
-        --accent-foreground: 210 40% 98%;
+        --background: 150 15% 6%;
+        --foreground: 40 27% 94%;
+        --card: 150 13% 10%;
+        --card-foreground: 40 27% 94%;
+        --popover: 150 13% 10%;
+        --popover-foreground: 40 27% 94%;
+        --primary: 141 26% 65%;
+        --primary-foreground: 150 15% 6%;
+        --secondary: 150 10% 18%;
+        --secondary-foreground: 40 27% 94%;
+        --muted: 150 10% 18%;
+        --muted-foreground: 105 5% 64%;
+        --accent: 30 85% 65%;
+        --accent-foreground: 34 53% 7%;
         --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 210 40% 98%;
-        --border: 217.2 32% 17%;
-        --input: 217.2 32% 17%;
-        --ring: 199 89% 48%;
+        --destructive-foreground: 40 27% 94%;
+        --border: 150 10% 18%;
+        --input: 150 10% 18%;
+        --ring: 141 26% 65%;
         --radius: 0.5rem;
     }
-    * { @apply border-border; }
+    * { border-color: rgb(var(--tv-fg) / 0.1); }
     body { @apply bg-background text-foreground; }
 }
 
@@ -88,108 +86,45 @@ code {
 }
 
 /* =========================================================
-   LIGHT MODE - GLOBAL OVERRIDES (sky-blue palette)
+   LIGHT MODE EXTRAS
+   Colours come from the tokens above; only surfaces that
+   differ in light mode need a rule here.
    ========================================================= */
 
-/* App / body bg */
-.light-mode body,
-.light-mode .tv-app {
-    background-color: #E0F2FE !important;
-    color: #0C4A6E !important;
-}
-
-/* --- Step 1: Blanket overrides (low specificity) --- */
-.light-mode .bg-\[\#020617\] { background-color: #E0F2FE !important; }
-.light-mode .bg-\[\#071827\] { background-color: #F0F9FF !important; }
-.light-mode .bg-\[\#071827\]\/50 { background-color: rgba(186, 230, 253, 0.4) !important; }
-.light-mode .bg-\[\#071827\]\/80 { background-color: rgba(240, 249, 255, 0.85) !important; }
-.light-mode .bg-\[\#071827\]\/95 { background-color: rgba(240, 249, 255, 0.97) !important; }
-.light-mode .bg-\[\#020617\]\/80 { background-color: rgba(240, 249, 255, 0.85) !important; }
-.light-mode .bg-\[\#020617\]\/70 { background-color: rgba(240, 249, 255, 0.7) !important; }
-
-.light-mode .text-white { color: #0C4A6E !important; }
-.light-mode .text-\[\#94A3B8\] { color: #0369A1 !important; }
-.light-mode .text-\[\#38BDF8\] { color: #0284C7 !important; }
-
-.light-mode .border-white\/10 { border-color: rgba(12, 74, 110, 0.15) !important; }
-.light-mode .border-white\/20 { border-color: rgba(12, 74, 110, 0.22) !important; }
-.light-mode .border-white\/30 { border-color: rgba(12, 74, 110, 0.3) !important; }
-
-/* --- Step 2: Higher-specificity overrides to PRESERVE cinematic hero --- */
-.light-mode .tv-hero-zone,
-.light-mode .tv-hero-zone .bg-\[\#020617\] {
-    background-color: #020617 !important;
-}
-.light-mode .tv-hero-zone .text-white { color: #FFFFFF !important; }
-.light-mode .tv-hero-zone .text-\[\#94A3B8\] { color: #94A3B8 !important; }
-.light-mode .tv-hero-zone .text-\[\#38BDF8\] { color: #38BDF8 !important; }
-.light-mode .tv-hero-zone .text-\[\#BAE6FD\] { color: #BAE6FD !important; }
-.light-mode .tv-hero-zone .border-white\/10 { border-color: rgba(255, 255, 255, 0.1) !important; }
-.light-mode .tv-hero-zone .border-white\/20 { border-color: rgba(255, 255, 255, 0.2) !important; }
-.light-mode .tv-hero-zone .border-white\/30 { border-color: rgba(255, 255, 255, 0.3) !important; }
-.light-mode .tv-hero-zone .hero-text-outline {
-    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.95) !important;
-    color: transparent !important;
-}
-
-/* Other dark cinematic zones (CTA section, dark trek-detail hero, etc.) */
-.light-mode .tv-cinematic .text-white { color: #FFFFFF !important; }
-.light-mode .tv-cinematic .text-\[\#94A3B8\] { color: #94A3B8 !important; }
-.light-mode .tv-cinematic .text-\[\#38BDF8\] { color: #38BDF8 !important; }
-
-/* Input fields - light/clean */
+/* Inputs sit on a clean surface in light mode */
 .light-mode input,
 .light-mode select,
 .light-mode textarea {
-    background-color: #FFFFFF !important;
-    border-color: rgba(12, 74, 110, 0.2) !important;
-    color: #0C4A6E !important;
+    background-color: rgb(var(--tv-surface));
+    border-color: rgb(var(--tv-fg) / 0.16);
+    color: rgb(var(--tv-fg));
 }
 .light-mode input::placeholder,
-.light-mode textarea::placeholder { color: #64748B !important; }
+.light-mode textarea::placeholder { color: rgb(var(--tv-muted) / 0.8); }
 
-/* Hero inputs - keep dark glass look */
+/* Hero inputs keep the dark glass look over photography */
 .light-mode .tv-hero-zone input,
 .light-mode .tv-hero-zone select,
 .light-mode .tv-hero-zone textarea {
-    background-color: rgba(255, 255, 255, 0.1) !important;
-    color: #FFFFFF !important;
-    border-color: rgba(255, 255, 255, 0.2) !important;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.2);
 }
 
-/* Footer - sky-tinted (NOT pure white) */
-.light-mode footer {
-    background-color: #BAE6FD !important;
-    border-top-color: rgba(12, 74, 110, 0.15) !important;
-}
-.light-mode footer .text-white,
-.light-mode footer h3,
-.light-mode footer h4,
-.light-mode footer p,
-.light-mode footer span,
-.light-mode footer a,
-.light-mode footer li { color: #0C4A6E !important; }
-.light-mode footer .text-\[\#94A3B8\] { color: #075985 !important; }
-.light-mode footer .text-\[\#38BDF8\] { color: #0284C7 !important; }
-.light-mode footer input {
-    background-color: #FFFFFF !important;
-    color: #0C4A6E !important;
-    border-color: rgba(12, 74, 110, 0.2) !important;
-}
+/* Alpenglow text needs a deeper shade to read on stone */
+.light-mode .text-alpenglow { color: #A9581A; }
+.light-mode :is(.tv-hero-zone, .tv-cinematic) .text-alpenglow { color: #F2A65A; }
 
-/* Glass dropdown panels in light mode */
-.light-mode nav .bg-\[\#071827\]\/95 {
-    background-color: rgba(240, 249, 255, 0.97) !important;
-    color: #0C4A6E !important;
-}
+/* Footer: a sand band to close the page */
+.light-mode footer { background-color: #ECE5D8; }
 
 /* Scroll */
 html { scroll-behavior: smooth; }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--tv-bg); }
-::-webkit-scrollbar-thumb { background: #38BDF8; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #BAE6FD; }
+::-webkit-scrollbar-track { background: rgb(var(--tv-bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--tv-muted) / 0.45); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--tv-muted) / 0.7); }
 
 /* Hide scrollbar for horizontal scroll rows on mobile */
 .scrollbar-hide {
@@ -214,12 +149,8 @@ html { scroll-behavior: smooth; }
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .tv-card-glow:hover {
-    border-color: rgba(56, 189, 248, 0.25) !important;
-    box-shadow: 0 20px 40px -15px rgba(2, 6, 23, 0.5), 0 0 50px -10px rgba(56, 189, 248, 0.04);
-}
-.light-mode .tv-card-glow:hover {
-    border-color: rgba(2, 132, 199, 0.25) !important;
-    box-shadow: 0 20px 40px -15px rgba(12, 74, 110, 0.1), 0 0 50px -10px rgba(2, 132, 199, 0.05);
+    border-color: rgb(var(--tv-accent) / 0.3) !important;
+    box-shadow: 0 20px 40px -15px rgb(var(--tv-fg) / 0.12);
 }
 
 /* Focus styles for forms with subtle, elegant glow */
@@ -227,13 +158,8 @@ input, select, textarea {
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 input:focus, select:focus, textarea:focus {
-    border-color: #38BDF8 !important;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15) !important;
-    outline: none !important;
-}
-.light-mode input:focus, .light-mode select:focus, .light-mode textarea:focus {
-    border-color: #0284C7 !important;
-    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15) !important;
+    border-color: rgb(var(--tv-accent)) !important;
+    box-shadow: 0 0 0 3px rgb(var(--tv-accent) / 0.18) !important;
     outline: none !important;
 }
 
@@ -248,12 +174,11 @@ button:active:not(:disabled), .btn:active {
 
 /* =========================================================
    TRAILVISTA SYSTEM
-   Night sky base, glacier blue for wayfinding, alpenglow
-   (the warm light on peaks at first sun) for the one action
-   that matters on each screen.
+   Stone and pine base, pine/sage accent for wayfinding,
+   alpenglow (the warm light on peaks at first sun) for the
+   one action that matters on each screen.
    ========================================================= */
 :root {
-    --tv-glacier: #38BDF8;
     --tv-alpenglow: #F2A65A;
     --tv-alpenglow-deep: #E08A3C;
     --tv-ink: #1A1208;
@@ -286,32 +211,21 @@ button:active:not(:disabled), .btn:active {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #FFFFFF;
+    border: 1px solid rgb(var(--tv-fg) / 0.22);
+    color: rgb(var(--tv-fg));
     font-weight: 600;
     border-radius: 9999px;
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: rgb(var(--tv-fg) / 0.04);
     backdrop-filter: blur(8px);
 }
 .tv-btn-ghost:hover:not(:disabled) {
-    border-color: rgba(255, 255, 255, 0.5);
-    background-color: rgba(255, 255, 255, 0.08);
-}
-.light-mode .tv-btn-ghost {
-    border-color: rgba(12, 74, 110, 0.25);
-    color: #0C4A6E;
-    background-color: rgba(255, 255, 255, 0.5);
-}
-.light-mode .tv-cinematic .tv-btn-ghost,
-.light-mode .tv-hero-zone .tv-btn-ghost {
-    border-color: rgba(255, 255, 255, 0.22);
-    color: #FFFFFF;
-    background-color: rgba(255, 255, 255, 0.04);
+    border-color: rgb(var(--tv-fg) / 0.5);
+    background-color: rgb(var(--tv-fg) / 0.08);
 }
 
 /* Visible keyboard focus everywhere */
 a:focus-visible, button:focus-visible, [role="tab"]:focus-visible, [tabindex]:focus-visible {
-    outline: 2px solid var(--tv-glacier);
+    outline: 2px solid rgb(var(--tv-accent));
     outline-offset: 3px;
     border-radius: 9999px;
 }

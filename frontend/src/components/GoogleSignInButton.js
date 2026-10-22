@@ -32,16 +32,16 @@ const GoogleSignInButton = ({ redirectPath = '/', label = 'Continue with Google'
         type="button"
         onClick={handleClick}
         disabled={loading}
-        className="w-full h-12 inline-flex items-center justify-center gap-3 rounded-full border border-white/20 bg-white/[0.03] hover:bg-white/[0.07] hover:border-white/30 text-white text-sm font-semibold disabled:opacity-60"
+        className="w-full h-12 inline-flex items-center justify-center gap-3 rounded-full border border-tv-fg/20 bg-tv-fg/[0.03] hover:bg-tv-fg/[0.07] hover:border-tv-fg/30 text-tv-fg text-sm font-semibold disabled:opacity-60"
         data-testid="google-sign-in"
       >
         {loading ? <Loader2 className="h-[18px] w-[18px] animate-spin" /> : <GoogleIcon />}
         <span>{loading ? 'Opening Google…' : label}</span>
       </button>
-      <div className="flex items-center gap-4 text-xs text-[#94A3B8]">
-        <span className="h-px flex-1 bg-white/10" />
+      <div className="flex items-center gap-4 text-xs text-tv-muted">
+        <span className="h-px flex-1 bg-tv-fg/10" />
         <span>or with email</span>
-        <span className="h-px flex-1 bg-white/10" />
+        <span className="h-px flex-1 bg-tv-fg/10" />
       </div>
     </div>
   );

@@ -129,7 +129,7 @@ const Gallery = () => {
   };
 
   return (
-    <div className="min-h-screen pt-32 pb-24 bg-[#020617] text-white">
+    <div className="min-h-screen pt-32 pb-24 bg-tv-bg text-tv-fg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <PageHeader lines={['From the trail']}>
           <p>Camps, summits and the people who reached them, photographed on our Himalayan departures.</p>
@@ -149,7 +149,7 @@ const Gallery = () => {
                 }}
                 aria-pressed={active}
                 className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                  active ? 'text-[#020617]' : 'text-[#94A3B8] hover:text-white'
+                  active ? 'text-tv-ink' : 'text-tv-muted hover:text-tv-fg'
                 }`}
                 data-testid={`gallery-filter-${cat.toLowerCase().replace(' ', '-')}`}
               >
@@ -177,7 +177,7 @@ const Gallery = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.7, ease: EASE_OUT }}
               onClick={() => setSelectedIdx(index)}
-              className="tv-cinematic group relative block w-full break-inside-avoid overflow-hidden rounded-3xl bg-[#071827] text-left !outline-offset-4"
+              className="tv-cinematic group relative block w-full break-inside-avoid overflow-hidden rounded-3xl bg-tv-surface text-left !outline-offset-4"
               aria-label={`Open ${image.title}`}
             >
               <img
@@ -186,9 +186,9 @@ const Gallery = () => {
                 loading="lazy"
                 className="w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
               />
-              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#020617]/85 via-[#020617]/10 to-transparent p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
-                <p className="text-xs text-white/70">{image.category}</p>
-                <p className="mt-1 font-display text-xl font-medium text-white">{image.title}</p>
+              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-tv-bg/85 via-tv-bg/10 to-transparent p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <p className="text-xs text-tv-fg/70">{image.category}</p>
+                <p className="mt-1 font-display text-xl font-medium text-tv-fg">{image.title}</p>
               </div>
             </motion.button>
           ))}
@@ -202,7 +202,7 @@ const Gallery = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedIdx(null)}
-              className="tv-cinematic fixed inset-0 z-[100] flex items-center justify-center bg-[#020617]/95 p-4 backdrop-blur-md"
+              className="tv-cinematic fixed inset-0 z-[100] flex items-center justify-center bg-tv-bg/95 p-4 backdrop-blur-md"
               role="dialog"
               aria-modal="true"
               aria-label={filteredImages[selectedIdx].title}
@@ -244,8 +244,8 @@ const Gallery = () => {
                   />
                 </div>
                 <figcaption className="mt-6 text-center">
-                  <p className="font-display text-2xl font-medium tracking-tight text-white">{filteredImages[selectedIdx].title}</p>
-                  <p className="mt-1 text-sm text-white/60">
+                  <p className="font-display text-2xl font-medium tracking-tight text-tv-fg">{filteredImages[selectedIdx].title}</p>
+                  <p className="mt-1 text-sm text-tv-fg/60">
                     {filteredImages[selectedIdx].category} · <span className="tv-num">{selectedIdx + 1} of {filteredImages.length}</span>
                   </p>
                 </figcaption>

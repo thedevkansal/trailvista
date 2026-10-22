@@ -7,7 +7,7 @@ import { FadeIn } from './motion';
  * reading column, with an optional note at the end.
  */
 const LegalPage = ({ lines, intro, updated, sections, children }) => (
-  <div className="min-h-screen pt-32 pb-24 bg-[#020617] text-white">
+  <div className="min-h-screen pt-32 pb-24 bg-tv-bg text-tv-fg">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <PageHeader lines={lines}>
         <p>{intro}</p>
@@ -15,25 +15,25 @@ const LegalPage = ({ lines, intro, updated, sections, children }) => (
       </PageHeader>
 
       <div className="max-w-3xl lg:ml-auto lg:mr-[8.333%]">
-        <ol className="border-t border-white/10">
+        <ol className="border-t border-tv-fg/10">
           {sections.map((section, idx) => (
             <FadeIn
               as="li"
               key={section.title}
               delay={0.04 * idx}
-              className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 border-b border-white/10 py-8 sm:grid-cols-[3.5rem_minmax(0,1fr)]"
+              className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 border-b border-tv-fg/10 py-8 sm:grid-cols-[3.5rem_minmax(0,1fr)]"
             >
-              <span className="tv-num pt-1 font-display text-sm font-medium text-[#94A3B8]">
+              <span className="tv-num pt-1 font-display text-sm font-medium text-tv-muted">
                 {String(idx + 1).padStart(2, '0')}
               </span>
               <div>
-                <h2 className="font-display text-2xl font-medium tracking-tight text-white">{section.title}</h2>
-                <p className="mt-3 whitespace-pre-line leading-relaxed text-[#94A3B8]">{section.content}</p>
+                <h2 className="font-display text-2xl font-medium tracking-tight text-tv-fg">{section.title}</h2>
+                <p className="mt-3 whitespace-pre-line leading-relaxed text-tv-muted">{section.content}</p>
               </div>
             </FadeIn>
           ))}
         </ol>
-        {children && <div className="mt-10 text-sm text-[#94A3B8]">{children}</div>}
+        {children && <div className="mt-10 text-sm text-tv-muted">{children}</div>}
       </div>
     </div>
   </div>

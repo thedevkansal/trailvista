@@ -55,10 +55,10 @@ const Safety = () => {
         {/* Key safety features */}
         <section className="mb-24 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((feature, index) => (
-            <FadeIn key={feature.title} delay={0.05 * (index % 3)} className="border-t border-white/10 pt-6">
-              <feature.icon className="h-5 w-5 text-[#38BDF8]" />
-              <h2 className="mt-4 font-display text-xl font-medium text-white">{feature.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">{feature.desc}</p>
+            <FadeIn key={feature.title} delay={0.05 * (index % 3)} className="border-t border-tv-fg/10 pt-6">
+              <feature.icon className="h-5 w-5 text-tv-accent" />
+              <h2 className="mt-4 font-display text-xl font-medium text-tv-fg">{feature.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-tv-muted">{feature.desc}</p>
             </FadeIn>
           ))}
         </section>
@@ -68,13 +68,13 @@ const Safety = () => {
           <SectionHeader lines={['Protocols, stage', 'by stage']} />
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             {PROTOCOLS.map((block, i) => (
-              <FadeIn key={block.title} delay={0.08 * i} className="rounded-3xl border border-white/10 bg-[#071827] p-7 sm:p-8">
-                <p className="tv-num font-display text-sm font-medium text-[#94A3B8]">0{i + 1}</p>
-                <h3 className="mt-3 font-display text-2xl font-medium tracking-tight text-white">{block.title}</h3>
-                <ul className="mt-6 space-y-3 text-[#94A3B8]">
+              <FadeIn key={block.title} delay={0.08 * i} className="rounded-3xl border border-tv-fg/10 bg-tv-surface p-7 sm:p-8">
+                <p className="tv-num font-display text-sm font-medium text-tv-muted">0{i + 1}</p>
+                <h3 className="mt-3 font-display text-2xl font-medium tracking-tight text-tv-fg">{block.title}</h3>
+                <ul className="mt-6 space-y-3 text-tv-muted">
                   {block.items.map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="mt-2.5 h-1 w-1 flex-shrink-0 rounded-full bg-[#38BDF8]" />
+                      <span className="mt-2.5 h-1 w-1 flex-shrink-0 rounded-full bg-tv-accent" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -85,10 +85,10 @@ const Safety = () => {
         </section>
 
         {/* Emergency contact */}
-        <FadeIn className="grid grid-cols-1 gap-8 rounded-[28px] border border-white/10 bg-[#071827] p-8 sm:p-12 lg:grid-cols-12 lg:items-end">
+        <FadeIn className="grid grid-cols-1 gap-8 rounded-[28px] border border-tv-fg/10 bg-tv-surface p-8 sm:p-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <h2 className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">24/7 emergency helpline</h2>
-            <p className="mt-3 text-[#94A3B8]">Answered round the clock for anyone on a TrailVista trek, and for their families at home.</p>
+            <h2 className="font-display text-3xl font-medium tracking-tight text-tv-fg sm:text-4xl">24/7 emergency helpline</h2>
+            <p className="mt-3 text-tv-muted">Answered round the clock for anyone on a TrailVista trek, and for their families at home.</p>
           </div>
           <div className="lg:col-span-5 lg:text-right">
             <a href="tel:+919876543210" className="tv-btn-primary h-12 px-7 text-sm">

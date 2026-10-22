@@ -39,9 +39,9 @@ const HorizontalScrollSection = ({ children, className = '', itemClassName = 'w-
         )}
       </div>
       {progress.size < 1 && (
-        <div className="relative mx-auto mt-5 h-0.5 w-24 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+        <div className="relative mx-auto mt-5 h-0.5 w-24 overflow-hidden rounded-full bg-tv-fg/10" aria-hidden="true">
           <div
-            className="absolute inset-y-0 rounded-full bg-white/70 transition-[left] duration-150"
+            className="absolute inset-y-0 rounded-full bg-tv-fg/70 transition-[left] duration-150"
             style={{ left: `${progress.start * 100}%`, width: `${progress.size * 100}%` }}
           />
         </div>

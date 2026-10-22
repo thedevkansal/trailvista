@@ -113,7 +113,7 @@ const FAQ = () => {
                     onClick={() => { setActiveCategory(idx); setOpenIndex(0); }}
                     aria-pressed={active}
                     className={`relative rounded-full px-4 py-2 text-left text-sm font-semibold transition-colors lg:py-3 ${
-                      active ? 'text-[#020617]' : 'text-[#94A3B8] hover:text-white'
+                      active ? 'text-tv-ink' : 'text-tv-muted hover:text-tv-fg'
                     }`}
                     data-testid={`faq-category-${idx}`}
                   >
@@ -140,12 +140,12 @@ const FAQ = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.35, ease: EASE_OUT }}
-                className="border-t border-white/10"
+                className="border-t border-tv-fg/10"
               >
                 {faqCategories[activeCategory].items.map((item, idx) => {
                   const open = openIndex === idx;
                   return (
-                    <div key={idx} className="border-b border-white/10">
+                    <div key={idx} className="border-b border-tv-fg/10">
                       <button
                         type="button"
                         onClick={() => setOpenIndex(open ? -1 : idx)}
@@ -153,9 +153,9 @@ const FAQ = () => {
                         className="flex w-full items-start justify-between gap-6 py-6 text-left !rounded-lg"
                         data-testid={`faq-question-${activeCategory}-${idx}`}
                       >
-                        <span className="font-display text-lg font-medium text-white sm:text-xl">{item.q}</span>
+                        <span className="font-display text-lg font-medium text-tv-fg sm:text-xl">{item.q}</span>
                         <Plus
-                          className={`mt-1 h-5 w-5 flex-shrink-0 text-[#94A3B8] transition-transform duration-300 ${open ? 'rotate-45' : ''}`}
+                          className={`mt-1 h-5 w-5 flex-shrink-0 text-tv-muted transition-transform duration-300 ${open ? 'rotate-45' : ''}`}
                         />
                       </button>
                       <AnimatePresence initial={false}>
@@ -167,7 +167,7 @@ const FAQ = () => {
                             transition={{ duration: 0.35, ease: EASE_OUT }}
                             className="overflow-hidden"
                           >
-                            <p className="max-w-2xl pb-6 leading-relaxed text-[#94A3B8]">{item.a}</p>
+                            <p className="max-w-2xl pb-6 leading-relaxed text-tv-muted">{item.a}</p>
                           </motion.div>
                         )}
                       </AnimatePresence>
@@ -178,12 +178,12 @@ const FAQ = () => {
             </AnimatePresence>
 
             {/* Still have questions */}
-            <FadeIn className="mt-16 rounded-[28px] border border-white/10 bg-[#071827] p-8 sm:p-10">
+            <FadeIn className="mt-16 rounded-[28px] border border-tv-fg/10 bg-tv-surface p-8 sm:p-10">
               <RevealHeading
                 lines={['Still have a question?']}
-                className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl"
+                className="font-display text-3xl font-medium tracking-tight text-tv-fg sm:text-4xl"
               />
-              <p className="mt-3 text-[#94A3B8]">Our trek team replies within two hours during business hours.</p>
+              <p className="mt-3 text-tv-muted">Our trek team replies within two hours during business hours.</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <button
                   onClick={() => navigate('/contact')}

@@ -35,7 +35,7 @@ const STATUS_STYLES = {
   pending: 'bg-amber-400/10 text-amber-200 border-amber-400/20',
   cancelled: 'bg-red-400/10 text-red-300 border-red-400/20',
   failed: 'bg-red-400/10 text-red-300 border-red-400/20',
-  refunded: 'bg-sky-400/10 text-sky-300 border-sky-400/20',
+  refunded: 'bg-stone-400/10 text-stone-300 border-stone-400/20',
 };
 
 const StatusPill = ({ status }) => {
@@ -62,7 +62,7 @@ const BookingCard = ({ booking, past }) => {
     <motion.article
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`group grid grid-cols-1 overflow-hidden rounded-3xl border border-white/10 bg-[#071827] sm:grid-cols-[220px_minmax(0,1fr)] ${
+      className={`group grid grid-cols-1 overflow-hidden rounded-3xl border border-tv-fg/10 bg-tv-surface sm:grid-cols-[220px_minmax(0,1fr)] ${
         past ? 'opacity-80' : ''
       }`}
     >
@@ -77,7 +77,7 @@ const BookingCard = ({ booking, past }) => {
           />
         )}
         {!past && days !== null && days >= 0 && (
-          <span className="tv-cinematic absolute left-3 top-3 rounded-full bg-[#020617]/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+          <span className="tv-cinematic absolute left-3 top-3 rounded-full bg-tv-bg/70 px-3 py-1 text-xs font-semibold text-tv-fg backdrop-blur-md">
             {days === 0 ? 'Departs today' : days === 1 ? 'Departs tomorrow' : `In ${days} days`}
           </span>
         )}
@@ -86,47 +86,47 @@ const BookingCard = ({ booking, past }) => {
       <div className="flex flex-col gap-5 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 className="font-display text-xl font-medium text-white">{name}</h3>
-            {trek && <p className="mt-1 text-sm text-[#94A3B8]">{trek.location}</p>}
+            <h3 className="font-display text-xl font-medium text-tv-fg">{name}</h3>
+            {trek && <p className="mt-1 text-sm text-tv-muted">{trek.location}</p>}
           </div>
           <StatusPill status={booking.booking_status} />
         </div>
 
         <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
           <div>
-            <dt className="flex items-center gap-1.5 text-[#94A3B8]">
+            <dt className="flex items-center gap-1.5 text-tv-muted">
               <CalendarDays className="h-3.5 w-3.5" /> Departure
             </dt>
-            <dd className="mt-0.5 font-semibold text-white">
+            <dd className="mt-0.5 font-semibold text-tv-fg">
               {formatDate(booking.departure_date) || 'Date to be confirmed'}
             </dd>
           </div>
           {trek && (
             <div>
-              <dt className="flex items-center gap-1.5 text-[#94A3B8]">
+              <dt className="flex items-center gap-1.5 text-tv-muted">
                 <Clock className="h-3.5 w-3.5" /> Duration
               </dt>
-              <dd className="mt-0.5 font-semibold text-white">{trek.duration}</dd>
+              <dd className="mt-0.5 font-semibold text-tv-fg">{trek.duration}</dd>
             </div>
           )}
           {trek && (
             <div>
-              <dt className="flex items-center gap-1.5 text-[#94A3B8]">
+              <dt className="flex items-center gap-1.5 text-tv-muted">
                 <Mountain className="h-3.5 w-3.5" /> Highest point
               </dt>
-              <dd className="mt-0.5 font-semibold text-white">{trek.maxAltitude}</dd>
+              <dd className="mt-0.5 font-semibold text-tv-fg">{trek.maxAltitude}</dd>
             </div>
           )}
         </dl>
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm">
-          <p className="text-[#94A3B8]">
-            Booking <span className="tv-num font-semibold text-white">{booking.id.slice(0, 8).toUpperCase()}</span>
-            <span className="mx-2 text-white/20">/</span>
-            <span className="tv-num font-semibold text-white">{formatMoney(booking.amount, booking.currency)}</span>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-tv-fg/10 pt-4 text-sm">
+          <p className="text-tv-muted">
+            Booking <span className="tv-num font-semibold text-tv-fg">{booking.id.slice(0, 8).toUpperCase()}</span>
+            <span className="mx-2 text-tv-fg/20">/</span>
+            <span className="tv-num font-semibold text-tv-fg">{formatMoney(booking.amount, booking.currency)}</span>
           </p>
           {trek && (
-            <Link to={`/trek/${trek.id}`} className="font-semibold text-white hover:text-[#38BDF8]">
+            <Link to={`/trek/${trek.id}`} className="font-semibold text-tv-fg hover:text-tv-accent">
               {past ? 'Book again' : 'Trek details'}
             </Link>
           )}
@@ -139,11 +139,11 @@ const BookingCard = ({ booking, past }) => {
 const EmptyBookings = ({ past }) => {
   const suggestions = treks.slice(0, 3);
   return (
-    <div className="rounded-3xl border border-dashed border-white/20 p-8 sm:p-10">
-      <h3 className="font-display text-2xl font-medium text-white">
+    <div className="rounded-3xl border border-dashed border-tv-fg/20 p-8 sm:p-10">
+      <h3 className="font-display text-2xl font-medium text-tv-fg">
         {past ? 'No completed treks yet' : 'No upcoming treks'}
       </h3>
-      <p className="mt-2 max-w-md text-[#94A3B8]">
+      <p className="mt-2 max-w-md text-tv-muted">
         {past
           ? 'Treks you’ve finished will show up here after the departure date.'
           : 'When you book a departure it shows up here with its date, booking reference and payment.'}
@@ -158,10 +158,10 @@ const EmptyBookings = ({ past }) => {
                 className="tv-cinematic group relative block h-40 overflow-hidden rounded-2xl"
               >
                 <img src={t.image} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/90 via-[#020617]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-tv-bg/90 via-tv-bg/20 to-transparent" />
                 <div className="absolute bottom-3 left-4 right-4">
-                  <p className="font-semibold text-white">{t.name}</p>
-                  <p className="text-xs text-white/70">{t.duration}, from ₹{t.price.toLocaleString('en-IN')}</p>
+                  <p className="font-semibold text-tv-fg">{t.name}</p>
+                  <p className="text-xs text-tv-fg/70">{t.duration}, from ₹{t.price.toLocaleString('en-IN')}</p>
                 </div>
               </Link>
             ))}
@@ -188,7 +188,7 @@ const BookingsTab = ({ bookings }) => {
 
   return (
     <div>
-      <div className="mb-6 inline-flex rounded-full border border-white/10 p-1">
+      <div className="mb-6 inline-flex rounded-full border border-tv-fg/10 p-1">
         {[
           ['upcoming', `Upcoming (${upcoming.length})`],
           ['past', `Completed (${past.length})`],
@@ -199,7 +199,7 @@ const BookingsTab = ({ bookings }) => {
             onClick={() => setView(id)}
             aria-pressed={view === id}
             className={`relative rounded-full px-4 py-2 text-sm font-semibold ${
-              view === id ? 'text-[#020617]' : 'text-[#94A3B8] hover:text-white'
+              view === id ? 'text-tv-ink' : 'text-tv-muted hover:text-tv-fg'
             }`}
           >
             {view === id && (
@@ -234,9 +234,9 @@ const PaymentsTab = ({ bookings }) => {
 
   if (rows.length === 0) {
     return (
-      <div className="rounded-3xl border border-dashed border-white/20 p-8 sm:p-10">
-        <h3 className="font-display text-2xl font-medium text-white">No payments yet</h3>
-        <p className="mt-2 max-w-md text-[#94A3B8]">
+      <div className="rounded-3xl border border-dashed border-tv-fg/20 p-8 sm:p-10">
+        <h3 className="font-display text-2xl font-medium text-tv-fg">No payments yet</h3>
+        <p className="mt-2 max-w-md text-tv-muted">
           Every payment you make through Razorpay is listed here with its reference, so you always have a receipt to hand.
         </p>
       </div>
@@ -246,36 +246,36 @@ const PaymentsTab = ({ bookings }) => {
   return (
     <div>
       <div className="mb-8 grid grid-cols-2 gap-4 sm:max-w-md">
-        <div className="rounded-2xl border border-white/10 bg-[#071827] p-5">
-          <p className="text-sm text-[#94A3B8]">Total paid</p>
-          <p className="tv-num mt-1 font-display text-3xl font-medium text-white">{formatMoney(total)}</p>
+        <div className="rounded-2xl border border-tv-fg/10 bg-tv-surface p-5">
+          <p className="text-sm text-tv-muted">Total paid</p>
+          <p className="tv-num mt-1 font-display text-3xl font-medium text-tv-fg">{formatMoney(total)}</p>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-[#071827] p-5">
-          <p className="text-sm text-[#94A3B8]">Payments</p>
-          <p className="tv-num mt-1 font-display text-3xl font-medium text-white">{paid.length}</p>
+        <div className="rounded-2xl border border-tv-fg/10 bg-tv-surface p-5">
+          <p className="text-sm text-tv-muted">Payments</p>
+          <p className="tv-num mt-1 font-display text-3xl font-medium text-tv-fg">{paid.length}</p>
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-white/10">
-        <div className="hidden grid-cols-[1.1fr_1.6fr_1fr_1.4fr_0.8fr] gap-4 border-b border-white/10 bg-white/[0.02] px-6 py-3 text-xs font-semibold text-[#94A3B8] md:grid">
+      <div className="overflow-hidden rounded-3xl border border-tv-fg/10">
+        <div className="hidden grid-cols-[1.1fr_1.6fr_1fr_1.4fr_0.8fr] gap-4 border-b border-tv-fg/10 bg-tv-fg/[0.02] px-6 py-3 text-xs font-semibold text-tv-muted md:grid">
           <span>Date</span>
           <span>Trek</span>
           <span className="text-right">Amount</span>
           <span>Payment reference</span>
           <span>Status</span>
         </div>
-        <ul className="divide-y divide-white/10">
+        <ul className="divide-y divide-tv-fg/10">
           {rows.map((b) => (
             <li
               key={b.id}
               className="grid grid-cols-2 gap-x-4 gap-y-1 px-5 py-4 text-sm md:grid-cols-[1.1fr_1.6fr_1fr_1.4fr_0.8fr] md:items-center md:px-6"
             >
-              <span className="text-[#94A3B8] md:text-white">{formatDate(b.created_at)}</span>
-              <span className="text-right font-semibold text-white md:order-none md:text-left">
+              <span className="text-tv-muted md:text-tv-fg">{formatDate(b.created_at)}</span>
+              <span className="text-right font-semibold text-tv-fg md:order-none md:text-left">
                 {trekById[b.trek_id]?.name || b.trek_id}
               </span>
-              <span className="tv-num font-semibold text-white md:text-right">{formatMoney(b.amount, b.currency)}</span>
-              <span className="tv-num truncate text-right text-xs text-[#94A3B8] md:text-left">
+              <span className="tv-num font-semibold text-tv-fg md:text-right">{formatMoney(b.amount, b.currency)}</span>
+              <span className="tv-num truncate text-right text-xs text-tv-muted md:text-left">
                 {b.razorpay_payment_id || '—'}
               </span>
               <span className="col-span-2 md:col-span-1">
@@ -293,7 +293,7 @@ const PaymentsTab = ({ bookings }) => {
 
 const ProfileField = ({ label, id, children }) => (
   <div>
-    <label htmlFor={id} className="mb-2 block text-sm font-medium text-white">
+    <label htmlFor={id} className="mb-2 block text-sm font-medium text-tv-fg">
       {label}
     </label>
     {children}
@@ -301,7 +301,7 @@ const ProfileField = ({ label, id, children }) => (
 );
 
 const inputClass =
-  'h-12 w-full rounded-xl border border-white/10 bg-[#071827] px-4 text-[15px] text-white placeholder:text-[#94A3B8]/60 hover:border-white/20 disabled:opacity-60';
+  'h-12 w-full rounded-xl border border-tv-fg/10 bg-tv-surface px-4 text-[15px] text-tv-fg placeholder:text-tv-muted/60 hover:border-tv-fg/20 disabled:opacity-60';
 
 const ProfileTab = ({ user, onSaved }) => {
   const p = user.profile || {};
@@ -363,7 +363,7 @@ const ProfileTab = ({ user, onSaved }) => {
           <ProfileField label="Email" id="profile-email">
             <input id="profile-email" className={inputClass} value={user.email || ''} disabled readOnly />
           </ProfileField>
-          <p className="mt-2 text-xs text-[#94A3B8]">Booking confirmations go to this address.</p>
+          <p className="mt-2 text-xs text-tv-muted">Booking confirmations go to this address.</p>
         </div>
         <ProfileField label="Phone" id="profile-phone">
           <input id="profile-phone" type="tel" className={inputClass} value={form.phone} onChange={set('phone')} placeholder="+91 98765 43210" autoComplete="tel" />
@@ -453,8 +453,8 @@ const Account = () => {
 
   if (authLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#020617]">
-        <Loader2 className="h-6 w-6 animate-spin text-[#94A3B8]" />
+      <div className="flex min-h-screen items-center justify-center bg-tv-bg">
+        <Loader2 className="h-6 w-6 animate-spin text-tv-muted" />
       </div>
     );
   }
@@ -463,17 +463,17 @@ const Account = () => {
   const upcomingCount = bookings.filter((b) => !b.departure_date || b.departure_date >= todayISO()).length;
 
   return (
-    <div className="min-h-screen bg-[#020617] pb-24 pt-32 sm:pt-36">
+    <div className="min-h-screen bg-tv-bg pb-24 pt-32 sm:pt-36">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <header className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex items-center gap-5">
-            <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F2A65A] to-[#38BDF8] font-display text-xl font-semibold text-[#020617] sm:h-20 sm:w-20 sm:text-2xl">
+            <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-alpenglow to-alpenglow-deep font-display text-xl font-semibold text-alpenglow-ink sm:h-20 sm:w-20 sm:text-2xl">
               {initialsOf(name)}
             </div>
             <div className="min-w-0">
-              <h1 className="truncate font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">{name}</h1>
-              <p className="mt-1 text-sm text-[#94A3B8]">
+              <h1 className="truncate font-display text-3xl font-medium tracking-tight text-tv-fg sm:text-4xl">{name}</h1>
+              <p className="mt-1 text-sm text-tv-muted">
                 {user.email}
                 {memberSince && <span className="hidden sm:inline">, member since {memberSince}</span>}
               </p>
@@ -481,8 +481,8 @@ const Account = () => {
           </div>
           <div className="flex items-center gap-3">
             {bookingsState === 'ready' && (
-              <p className="text-sm text-[#94A3B8]">
-                <span className="tv-num font-semibold text-white">{upcomingCount}</span> upcoming{' '}
+              <p className="text-sm text-tv-muted">
+                <span className="tv-num font-semibold text-tv-fg">{upcomingCount}</span> upcoming{' '}
                 {upcomingCount === 1 ? 'trek' : 'treks'}
               </p>
             )}
@@ -500,7 +500,7 @@ const Account = () => {
         </header>
 
         {/* Tabs */}
-        <div role="tablist" aria-label="Account sections" className="mt-10 flex gap-1 overflow-x-auto border-b border-white/10 scrollbar-hide">
+        <div role="tablist" aria-label="Account sections" className="mt-10 flex gap-1 overflow-x-auto border-b border-tv-fg/10 scrollbar-hide">
           {TABS.map(({ id, label, icon: Icon }) => {
             const active = tab === id;
             return (
@@ -512,7 +512,7 @@ const Account = () => {
                 id={`tab-${id}`}
                 onClick={() => setSearchParams({ tab: id }, { replace: true })}
                 className={`relative flex flex-shrink-0 items-center gap-2 px-4 pb-4 pt-2 text-sm font-semibold ${
-                  active ? 'text-white' : 'text-[#94A3B8] hover:text-white'
+                  active ? 'text-tv-fg' : 'text-tv-muted hover:text-tv-fg'
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -520,7 +520,7 @@ const Account = () => {
                 {active && (
                   <motion.span
                     layoutId="account-tab-underline"
-                    className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-[#F2A65A]"
+                    className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-alpenglow"
                     transition={{ type: 'spring', stiffness: 420, damping: 36 }}
                   />
                 )}
@@ -535,7 +535,7 @@ const Account = () => {
           ) : bookingsState === 'loading' ? (
             <div className="space-y-5">
               {[0, 1].map((i) => (
-                <div key={i} className="h-48 animate-pulse rounded-3xl bg-white/[0.04]" />
+                <div key={i} className="h-48 animate-pulse rounded-3xl bg-tv-fg/[0.04]" />
               ))}
             </div>
           ) : bookingsState === 'error' ? (

@@ -43,7 +43,7 @@ const TEAM = [
 
 const TeamCard = ({ member }) => (
   <figure className="group h-full">
-    <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-[#071827]">
+    <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-tv-surface">
       <img
         src={member.image}
         alt={member.name}
@@ -52,9 +52,9 @@ const TeamCard = ({ member }) => (
       />
     </div>
     <figcaption className="pt-5">
-      <p className="font-display text-2xl font-medium tracking-tight text-white">{member.name}</p>
-      <p className="mt-1 text-sm text-[#94A3B8]">{member.role}</p>
-      <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">{member.bio}</p>
+      <p className="font-display text-2xl font-medium tracking-tight text-tv-fg">{member.name}</p>
+      <p className="mt-1 text-sm text-tv-muted">{member.role}</p>
+      <p className="mt-3 text-sm leading-relaxed text-tv-muted">{member.bio}</p>
     </figcaption>
   </figure>
 );
@@ -70,8 +70,8 @@ const About = () => {
         {/* Story */}
         <section className="mb-24 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <FadeIn className="lg:col-span-7">
-            <h2 className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">Our story</h2>
-            <div className="mt-6 space-y-4 text-lg leading-relaxed text-[#94A3B8]">
+            <h2 className="font-display text-3xl font-medium tracking-tight text-tv-fg sm:text-4xl">Our story</h2>
+            <div className="mt-6 space-y-4 text-lg leading-relaxed text-tv-muted">
               <p>
                 Founded in 2015, TrailVista Expeditions was born from a passion for the mountains and a desire to make Himalayan trekking accessible to everyone. What started as a small team of mountain enthusiasts has grown into one of India’s most trusted adventure travel platforms.
               </p>
@@ -86,9 +86,9 @@ const About = () => {
 
           <dl className="grid grid-cols-2 gap-x-8 self-start lg:col-span-5">
             {STATS.map((stat, i) => (
-              <div key={i} className="border-t border-white/10 py-6">
-                <dd className="font-display text-4xl font-medium tracking-tight text-white sm:text-5xl">{stat.value}</dd>
-                <dt className="mt-2 text-sm text-[#94A3B8]">{stat.label}</dt>
+              <div key={i} className="border-t border-tv-fg/10 py-6">
+                <dd className="font-display text-4xl font-medium tracking-tight text-tv-fg sm:text-5xl">{stat.value}</dd>
+                <dt className="mt-2 text-sm text-tv-muted">{stat.label}</dt>
               </div>
             ))}
           </dl>
@@ -106,9 +106,9 @@ const About = () => {
               body: 'To be India’s most trusted adventure travel company, known for an unwavering commitment to safety, sustainability and life-changing mountain experiences for trekkers of every level.',
             },
           ].map((block, i) => (
-            <FadeIn key={block.title} delay={0.08 * i} className="rounded-3xl border border-white/10 bg-[#071827] p-8 sm:p-10">
-              <h2 className="font-display text-2xl font-medium tracking-tight text-white sm:text-3xl">{block.title}</h2>
-              <p className="mt-4 leading-relaxed text-[#94A3B8]">{block.body}</p>
+            <FadeIn key={block.title} delay={0.08 * i} className="rounded-3xl border border-tv-fg/10 bg-tv-surface p-8 sm:p-10">
+              <h2 className="font-display text-2xl font-medium tracking-tight text-tv-fg sm:text-3xl">{block.title}</h2>
+              <p className="mt-4 leading-relaxed text-tv-muted">{block.body}</p>
             </FadeIn>
           ))}
         </section>
@@ -118,10 +118,10 @@ const About = () => {
           <SectionHeader lines={['What we hold to']} />
           <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map((value, index) => (
-              <FadeIn key={value.title} delay={0.06 * index} className="border-t border-white/10 pt-6">
-                <value.icon className="h-5 w-5 text-[#38BDF8]" />
-                <h3 className="mt-4 font-display text-xl font-medium text-white">{value.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">{value.desc}</p>
+              <FadeIn key={value.title} delay={0.06 * index} className="border-t border-tv-fg/10 pt-6">
+                <value.icon className="h-5 w-5 text-tv-accent" />
+                <h3 className="mt-4 font-display text-xl font-medium text-tv-fg">{value.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-tv-muted">{value.desc}</p>
               </FadeIn>
             ))}
           </div>

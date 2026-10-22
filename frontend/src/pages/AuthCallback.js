@@ -114,7 +114,7 @@ const AuthCallback = () => {
     <button
       type="button"
       onClick={() => setShown(!shown)}
-      className="flex h-9 w-9 items-center justify-center rounded-full text-[#94A3B8] hover:bg-white/5 hover:text-white"
+      className="flex h-9 w-9 items-center justify-center rounded-full text-tv-muted hover:bg-tv-fg/5 hover:text-tv-fg"
       aria-label={shown ? 'Hide password' : 'Show password'}
     >
       {shown ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -184,8 +184,8 @@ const AuthCallback = () => {
 
   return (
     <AuthLayout title="Signing you in" subtitle="One moment while we confirm your account.">
-      <div className="flex items-center gap-3 text-sm text-[#94A3B8]" role="status">
-        <Loader2 className="h-5 w-5 animate-spin text-[#38BDF8]" />
+      <div className="flex items-center gap-3 text-sm text-tv-muted" role="status">
+        <Loader2 className="h-5 w-5 animate-spin text-tv-accent" />
         Verifying…
       </div>
     </AuthLayout>

@@ -13,10 +13,10 @@ const PageHeader = ({ lines, children, className = '' }) => (
     <RevealHeading
       as="h1"
       lines={lines}
-      className="font-display text-[44px] font-medium leading-[1] tracking-tight text-white sm:text-6xl lg:col-span-7 lg:text-7xl"
+      className="font-display text-[44px] font-medium leading-[1] tracking-tight text-tv-fg sm:text-6xl lg:col-span-7 lg:text-7xl"
     />
     {children && (
-      <FadeIn delay={0.2} className="text-lg leading-relaxed text-[#94A3B8] lg:col-span-5 lg:pb-2">
+      <FadeIn delay={0.2} className="text-lg leading-relaxed text-tv-muted lg:col-span-5 lg:pb-2">
         {children}
       </FadeIn>
     )}

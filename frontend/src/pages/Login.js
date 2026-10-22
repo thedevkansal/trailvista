@@ -90,7 +90,7 @@ const Login = () => {
           <button
             type="button"
             onClick={() => switchMode('login')}
-            className="inline-flex items-center gap-2 font-semibold text-white hover:text-[#38BDF8]"
+            className="inline-flex items-center gap-2 font-semibold text-tv-fg hover:text-tv-accent"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to sign in
@@ -136,7 +136,7 @@ const Login = () => {
           <Link
             to="/signup"
             state={{ from: redirectPath }}
-            className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-[#38BDF8]"
+            className="font-semibold text-tv-fg underline decoration-tv-fg/30 underline-offset-4 hover:decoration-tv-accent"
           >
             Create an account
           </Link>
@@ -176,7 +176,7 @@ const Login = () => {
             <button
               type="button"
               onClick={() => switchMode('forgot')}
-              className="text-sm text-[#94A3B8] hover:text-white"
+              className="text-sm text-tv-muted hover:text-tv-fg"
             >
               Forgot password?
             </button>
@@ -185,7 +185,7 @@ const Login = () => {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="flex h-9 w-9 items-center justify-center rounded-full text-[#94A3B8] hover:bg-white/5 hover:text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-tv-muted hover:bg-tv-fg/5 hover:text-tv-fg"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

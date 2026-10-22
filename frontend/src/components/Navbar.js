@@ -14,7 +14,7 @@ const ACCOUNT_LINKS = [
 
 const Avatar = ({ name, size = 'h-9 w-9 text-xs' }) => (
   <span
-    className={`${size} inline-flex flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F2A65A] to-[#38BDF8] font-display font-semibold text-[#020617]`}
+    className={`${size} inline-flex flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-alpenglow to-alpenglow-deep font-display font-semibold text-alpenglow-ink`}
     aria-hidden="true"
   >
     {initialsOf(name) || '?'}
@@ -50,7 +50,7 @@ const ProfileMenu = ({ name, email, onLogout }) => {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Account menu"
-        className="flex items-center gap-1.5 rounded-full p-0.5 pr-2 hover:bg-white/5"
+        className="flex items-center gap-1.5 rounded-full p-0.5 pr-2 hover:bg-tv-fg/5"
         data-testid="nav-profile-button"
       >
         <Avatar name={name} />
@@ -64,13 +64,13 @@ const ProfileMenu = ({ name, email, onLogout }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="tv-surface absolute right-0 top-full mt-3 w-64 origin-top-right overflow-hidden rounded-2xl border border-white/10 bg-[#071827]/95 shadow-2xl backdrop-blur-xl"
+            className="tv-surface absolute right-0 top-full mt-3 w-64 origin-top-right overflow-hidden rounded-2xl border border-tv-fg/10 bg-tv-surface/95 shadow-2xl backdrop-blur-xl"
           >
-            <div className="flex items-center gap-3 border-b border-white/10 p-4">
+            <div className="flex items-center gap-3 border-b border-tv-fg/10 p-4">
               <Avatar name={name} size="h-10 w-10 text-sm" />
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-white">{name}</p>
-                <p className="truncate text-xs text-[#94A3B8]">{email}</p>
+                <p className="truncate text-sm font-semibold text-tv-fg">{name}</p>
+                <p className="truncate text-xs text-tv-muted">{email}</p>
               </div>
             </div>
             <div className="p-1.5">
@@ -79,22 +79,22 @@ const ProfileMenu = ({ name, email, onLogout }) => {
                   key={tab}
                   role="menuitem"
                   to={`/account?tab=${tab}`}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white hover:bg-white/5"
+                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-tv-fg hover:bg-tv-fg/5"
                 >
-                  <Icon className="h-4 w-4 text-[#94A3B8]" />
+                  <Icon className="h-4 w-4 text-tv-muted" />
                   {label}
                 </Link>
               ))}
             </div>
-            <div className="border-t border-white/10 p-1.5">
+            <div className="border-t border-tv-fg/10 p-1.5">
               <button
                 type="button"
                 role="menuitem"
                 onClick={onLogout}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-white hover:bg-white/5"
+                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-tv-fg hover:bg-tv-fg/5"
                 data-testid="nav-logout-button"
               >
-                <LogOut className="h-4 w-4 text-[#94A3B8]" />
+                <LogOut className="h-4 w-4 text-tv-muted" />
                 Sign out
               </button>
             </div>
@@ -148,13 +148,13 @@ const Navbar = () => {
 
   const linkClass = (path) =>
     `text-sm font-medium transition-colors tv-navbar-text ${
-      isActive(path) ? 'text-[#38BDF8]' : 'hover:text-[#38BDF8]'
+      isActive(path) ? 'text-tv-accent' : 'hover:text-tv-accent'
     }`;
 
   return (
     <nav className="fixed top-4 left-0 right-0 z-50 px-4">
       <div className="max-w-7xl mx-auto">
-        <div className="tv-navbar backdrop-blur-xl bg-[#020617]/80 border border-white/10 rounded-full px-4 py-2 sm:px-6 sm:py-3 shadow-2xl">
+        <div className="tv-navbar backdrop-blur-xl bg-tv-bg/80 border border-tv-fg/10 rounded-full px-4 py-2 sm:px-6 sm:py-3 shadow-2xl">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <Link to="/" className="flex items-center space-x-2 sm:space-x-3" data-testid="nav-logo-link">
@@ -164,7 +164,7 @@ const Navbar = () => {
                 className="h-8 w-auto sm:h-10 object-contain"
               />
               <span className="text-lg sm:text-xl font-bold hero-text tv-navbar-text">
-                TRAILVI<span className="text-[#38BDF8]">STA</span>
+                TRAILVI<span className="text-tv-accent">STA</span>
               </span>
             </Link>
 
@@ -180,7 +180,7 @@ const Navbar = () => {
                 onMouseLeave={() => setDestinationDropdown(false)}
               >
                 <button
-                  className="text-sm font-medium tv-navbar-text hover:text-[#38BDF8] transition-colors flex items-center"
+                  className="text-sm font-medium tv-navbar-text hover:text-tv-accent transition-colors flex items-center"
                   data-testid="nav-destinations-dropdown"
                 >
                   Destinations
@@ -192,13 +192,13 @@ const Navbar = () => {
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
-                      className="tv-surface absolute top-full mt-2 w-56 backdrop-blur-xl bg-[#071827]/95 border border-white/10 rounded-2xl shadow-xl overflow-hidden"
+                      className="tv-surface absolute top-full mt-2 w-56 backdrop-blur-xl bg-tv-surface/95 border border-tv-fg/10 rounded-2xl shadow-xl overflow-hidden"
                     >
                       {destinations.map((dest) => (
                         <Link
                           key={dest.path}
                           to={dest.path}
-                          className="block px-4 py-3 text-sm tv-navbar-text hover:bg-[#38BDF8]/10 hover:text-[#38BDF8] transition-colors"
+                          className="block px-4 py-3 text-sm tv-navbar-text hover:bg-tv-accent/10 hover:text-tv-accent transition-colors"
                           data-testid={`nav-destination-${dest.name.toLowerCase().replace(' ', '-')}`}
                         >
                           {dest.name}
@@ -216,7 +216,7 @@ const Navbar = () => {
                 onMouseLeave={() => setCategoryDropdown(false)}
               >
                 <button
-                  className="text-sm font-medium tv-navbar-text hover:text-[#38BDF8] transition-colors flex items-center"
+                  className="text-sm font-medium tv-navbar-text hover:text-tv-accent transition-colors flex items-center"
                   data-testid="nav-categories-dropdown"
                 >
                   Categories
@@ -228,13 +228,13 @@ const Navbar = () => {
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
-                      className="tv-surface absolute top-full mt-2 w-56 backdrop-blur-xl bg-[#071827]/95 border border-white/10 rounded-2xl shadow-xl overflow-hidden"
+                      className="tv-surface absolute top-full mt-2 w-56 backdrop-blur-xl bg-tv-surface/95 border border-tv-fg/10 rounded-2xl shadow-xl overflow-hidden"
                     >
                       {categories.map((cat) => (
                         <Link
                           key={cat.path}
                           to={cat.path}
-                          className="block px-4 py-3 text-sm tv-navbar-text hover:bg-[#38BDF8]/10 hover:text-[#38BDF8] transition-colors"
+                          className="block px-4 py-3 text-sm tv-navbar-text hover:bg-tv-accent/10 hover:text-tv-accent transition-colors"
                           data-testid={`nav-category-${cat.name.toLowerCase().replace(' ', '-')}`}
                         >
                           {cat.name}
@@ -254,7 +254,7 @@ const Navbar = () => {
             <div className="hidden lg:flex items-center space-x-2">
               <button
                 onClick={toggleTheme}
-                className="p-2 rounded-full border border-white/10 hover:border-[#38BDF8] tv-navbar-text transition-all active:scale-95"
+                className="p-2 rounded-full border border-tv-fg/10 hover:border-tv-accent tv-navbar-text transition-all active:scale-95"
                 aria-label="Toggle theme"
                 data-testid="theme-toggle-button"
               >
@@ -282,7 +282,7 @@ const Navbar = () => {
                 <>
                   <Link
                     to="/login"
-                    className="h-10 inline-flex items-center px-4 rounded-full text-sm font-semibold tv-navbar-text hover:text-[#38BDF8]"
+                    className="h-10 inline-flex items-center px-4 rounded-full text-sm font-semibold tv-navbar-text hover:text-tv-accent"
                     data-testid="nav-login-button"
                   >
                     Sign in
@@ -303,7 +303,7 @@ const Navbar = () => {
             <div className="lg:hidden flex items-center space-x-2">
               <button
                 onClick={toggleTheme}
-                className="p-2 rounded-full border border-white/10 tv-navbar-text"
+                className="p-2 rounded-full border border-tv-fg/10 tv-navbar-text"
                 aria-label="Toggle theme"
                 data-testid="mobile-theme-toggle-button"
               >
@@ -326,23 +326,23 @@ const Navbar = () => {
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                className="lg:hidden mt-3 pt-3 border-t border-white/10 tv-divider overflow-hidden"
+                className="lg:hidden mt-3 pt-3 border-t border-tv-fg/10 tv-divider overflow-hidden"
               >
                 <div className="flex flex-col space-y-3 pb-3 max-h-[60vh] overflow-y-auto">
-                  <Link to="/treks" className="tv-navbar-text hover:text-[#38BDF8] transition-colors" data-testid="mobile-all-treks-link" onClick={() => setIsOpen(false)}>All Treks</Link>
-                  <Link to="/expeditions" className="tv-navbar-text hover:text-[#38BDF8] transition-colors" data-testid="mobile-expeditions-link" onClick={() => setIsOpen(false)}>Expeditions</Link>
-                  <Link to="/destinations" className="tv-navbar-text hover:text-[#38BDF8] transition-colors" data-testid="mobile-destinations-link" onClick={() => setIsOpen(false)}>Destinations</Link>
-                  <Link to="/categories" className="tv-navbar-text hover:text-[#38BDF8] transition-colors" data-testid="mobile-categories-link" onClick={() => setIsOpen(false)}>Categories</Link>
-                  <Link to="/about" className="tv-navbar-text hover:text-[#38BDF8] transition-colors" data-testid="mobile-about-link" onClick={() => setIsOpen(false)}>About</Link>
-                  <Link to="/faq" className="tv-navbar-text hover:text-[#38BDF8] transition-colors" data-testid="mobile-faq-link" onClick={() => setIsOpen(false)}>FAQ</Link>
-                  <Link to="/contact" className="tv-navbar-text hover:text-[#38BDF8] transition-colors" data-testid="mobile-contact-link" onClick={() => setIsOpen(false)}>Contact</Link>
+                  <Link to="/treks" className="tv-navbar-text hover:text-tv-accent transition-colors" data-testid="mobile-all-treks-link" onClick={() => setIsOpen(false)}>All Treks</Link>
+                  <Link to="/expeditions" className="tv-navbar-text hover:text-tv-accent transition-colors" data-testid="mobile-expeditions-link" onClick={() => setIsOpen(false)}>Expeditions</Link>
+                  <Link to="/destinations" className="tv-navbar-text hover:text-tv-accent transition-colors" data-testid="mobile-destinations-link" onClick={() => setIsOpen(false)}>Destinations</Link>
+                  <Link to="/categories" className="tv-navbar-text hover:text-tv-accent transition-colors" data-testid="mobile-categories-link" onClick={() => setIsOpen(false)}>Categories</Link>
+                  <Link to="/about" className="tv-navbar-text hover:text-tv-accent transition-colors" data-testid="mobile-about-link" onClick={() => setIsOpen(false)}>About</Link>
+                  <Link to="/faq" className="tv-navbar-text hover:text-tv-accent transition-colors" data-testid="mobile-faq-link" onClick={() => setIsOpen(false)}>FAQ</Link>
+                  <Link to="/contact" className="tv-navbar-text hover:text-tv-accent transition-colors" data-testid="mobile-contact-link" onClick={() => setIsOpen(false)}>Contact</Link>
                   {user ? (
                     <>
-                      <div className="flex items-center gap-3 border-t border-white/10 pt-4">
+                      <div className="flex items-center gap-3 border-t border-tv-fg/10 pt-4">
                         <Avatar name={getUserDisplayName()} />
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold tv-navbar-text">{getUserDisplayName()}</p>
-                          <p className="truncate text-xs text-[#94A3B8]">{user.email}</p>
+                          <p className="truncate text-xs text-tv-muted">{user.email}</p>
                         </div>
                       </div>
                       {ACCOUNT_LINKS.map(({ tab, label, icon: Icon }) => (
@@ -350,9 +350,9 @@ const Navbar = () => {
                           key={tab}
                           to={`/account?tab=${tab}`}
                           onClick={() => setIsOpen(false)}
-                          className="flex items-center gap-3 tv-navbar-text hover:text-[#38BDF8]"
+                          className="flex items-center gap-3 tv-navbar-text hover:text-tv-accent"
                         >
-                          <Icon className="h-4 w-4 text-[#94A3B8]" />
+                          <Icon className="h-4 w-4 text-tv-muted" />
                           {label}
                         </Link>
                       ))}

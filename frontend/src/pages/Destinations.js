@@ -23,7 +23,7 @@ const Destinations = () => {
     return (
       <div className="min-h-screen pt-32 pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link to="/destinations" className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#94A3B8] hover:text-white">
+          <Link to="/destinations" className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-tv-muted hover:text-tv-fg">
             All destinations
           </Link>
           <PageHeader lines={['Treks in', destination?.name || 'this region']}>
@@ -65,16 +65,16 @@ const Destinations = () => {
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/90 via-[#020617]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-tv-bg/90 via-tv-bg/30 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8">
                   <div>
-                    <p className="text-sm text-white/70">
+                    <p className="text-sm text-tv-fg/70">
                       <span className="tv-num">{dest.trekCount}</span> {dest.trekCount === 1 ? 'trek' : 'treks'}
                     </p>
-                    <h2 className="mt-1 font-display text-4xl font-medium tracking-tight text-white sm:text-5xl">{dest.name}</h2>
-                    <p className="mt-2 text-white/80">{dest.description}</p>
+                    <h2 className="mt-1 font-display text-4xl font-medium tracking-tight text-tv-fg sm:text-5xl">{dest.name}</h2>
+                    <p className="mt-2 text-tv-fg/80">{dest.description}</p>
                   </div>
-                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-colors duration-300 group-hover:bg-[#F2A65A] group-hover:text-[#1A1208]">
+                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-tv-fg/10 text-tv-fg backdrop-blur-md transition-colors duration-300 group-hover:bg-alpenglow group-hover:text-alpenglow-ink">
                     <ArrowUpRight className="h-5 w-5" />
                   </span>
                 </div>

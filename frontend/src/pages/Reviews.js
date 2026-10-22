@@ -54,9 +54,9 @@ const Reviews = () => {
         {/* Stats */}
         <dl className="mb-24 grid grid-cols-2 gap-x-8 md:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="border-t border-white/10 py-8">
-              <dd className="font-display text-3xl font-medium tracking-tight text-white sm:text-5xl">{stat.value}</dd>
-              <dt className="mt-2 text-xs text-[#94A3B8] sm:text-sm">{stat.label}</dt>
+            <div key={stat.label} className="border-t border-tv-fg/10 py-8">
+              <dd className="font-display text-3xl font-medium tracking-tight text-tv-fg sm:text-5xl">{stat.value}</dd>
+              <dt className="mt-2 text-xs text-tv-muted sm:text-sm">{stat.label}</dt>
             </div>
           ))}
         </dl>
@@ -74,22 +74,22 @@ const Reviews = () => {
               <FadeIn
                 key={review.id}
                 delay={0.05 * (i % 3)}
-                className="break-inside-avoid rounded-3xl border border-white/10 bg-[#071827] p-6 sm:p-7"
+                className="break-inside-avoid rounded-3xl border border-tv-fg/10 bg-tv-surface p-6 sm:p-7"
               >
                 <div className="flex gap-1" aria-label={`${review.rating} out of 5`}>
                   {[...Array(5)].map((_, s) => (
                     <Star
                       key={s}
-                      className={`h-4 w-4 ${s < review.rating ? 'fill-[#F2A65A] text-[#F2A65A]' : 'text-white/20'}`}
+                      className={`h-4 w-4 ${s < review.rating ? 'fill-alpenglow text-alpenglow' : 'text-tv-fg/20'}`}
                     />
                   ))}
                 </div>
-                <blockquote className="mt-5 leading-relaxed text-white">“{review.review}”</blockquote>
-                <div className="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
+                <blockquote className="mt-5 leading-relaxed text-tv-fg">“{review.review}”</blockquote>
+                <div className="mt-6 flex items-center gap-3 border-t border-tv-fg/10 pt-5">
                   <img src={review.image} alt="" className="h-10 w-10 rounded-full object-cover" />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-white">{review.name}</p>
-                    <p className="truncate text-xs text-[#94A3B8]">
+                    <p className="truncate text-sm font-semibold text-tv-fg">{review.name}</p>
+                    <p className="truncate text-xs text-tv-muted">
                       {review.trek},{' '}
                       {new Date(review.date).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}
                     </p>

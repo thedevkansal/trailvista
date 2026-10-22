@@ -16,7 +16,7 @@ const AuthLayout = ({ title, subtitle, children, footer }) => {
   const next = nextDeparture(featuredTrek);
 
   return (
-    <div className="min-h-screen bg-[#020617] pt-24 lg:pt-0 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+    <div className="min-h-screen bg-tv-bg pt-24 lg:pt-0 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
       {/* Photo panel */}
       <aside className="tv-cinematic tv-grain relative hidden lg:block lg:min-h-screen overflow-hidden">
         <img
@@ -24,8 +24,8 @@ const AuthLayout = ({ title, subtitle, children, footer }) => {
           alt={`${featuredTrek.name}, ${featuredTrek.location}`}
           className="tv-drift absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/35 to-[#020617]/50" />
-        <div className="absolute inset-y-0 right-0 w-40 bg-gradient-to-r from-transparent to-[#020617]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-tv-bg via-tv-bg/35 to-tv-bg/50" />
+        <div className="absolute inset-y-0 right-0 w-40 bg-gradient-to-r from-transparent to-tv-bg" />
 
         <div className="relative z-10 flex h-full flex-col justify-end p-12 xl:p-16 pb-16">
           <motion.div
@@ -34,12 +34,12 @@ const AuthLayout = ({ title, subtitle, children, footer }) => {
             transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-md"
           >
-            <p className="font-display text-4xl xl:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            <p className="font-display text-4xl xl:text-5xl font-medium leading-[1.05] tracking-tight text-tv-fg">
               Your seat on the mountain is one sign-in away.
             </p>
             <Link
               to={`/trek/${featuredTrek.id}`}
-              className="group mt-10 flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-md hover:bg-white/[0.1]"
+              className="group mt-10 flex items-center gap-4 rounded-2xl border border-tv-fg/15 bg-tv-fg/[0.06] p-4 backdrop-blur-md hover:bg-tv-fg/[0.1]"
             >
               <img
                 src={featuredTrek.image}
@@ -47,11 +47,11 @@ const AuthLayout = ({ title, subtitle, children, footer }) => {
                 className="h-14 w-14 flex-shrink-0 rounded-xl object-cover"
               />
               <div className="min-w-0">
-                <p className="text-xs text-white/60">Next departure</p>
-                <p className="truncate text-sm font-semibold text-white">
+                <p className="text-xs text-tv-fg/60">Next departure</p>
+                <p className="truncate text-sm font-semibold text-tv-fg">
                   {featuredTrek.name}, {next ? formatDate(next) : featuredTrek.bestSeason}
                 </p>
-                <p className="text-xs text-white/60">
+                <p className="text-xs text-tv-fg/60">
                   {featuredTrek.duration}, up to {featuredTrek.maxAltitude}
                 </p>
               </div>
@@ -68,14 +68,14 @@ const AuthLayout = ({ title, subtitle, children, footer }) => {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="w-full max-w-[420px]"
         >
-          <h1 className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-white">
+          <h1 className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-tv-fg">
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-3 text-[15px] leading-relaxed text-[#94A3B8]">{subtitle}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-tv-muted">{subtitle}</p>
           )}
           <div className="mt-8">{children}</div>
-          {footer && <div className="mt-8 text-sm text-[#94A3B8]">{footer}</div>}
+          {footer && <div className="mt-8 text-sm text-tv-muted">{footer}</div>}
         </motion.div>
       </main>
     </div>
@@ -116,27 +116,27 @@ export const AuthAlert = ({ tone = 'error', children }) => (
 export const AuthField = ({ label, id, hint, trailing, leading, aside, ...inputProps }) => (
   <div>
     <div className="mb-2 flex items-baseline justify-between">
-      <label htmlFor={id} className="text-sm font-medium text-white">
+      <label htmlFor={id} className="text-sm font-medium text-tv-fg">
         {label}
       </label>
       {aside}
     </div>
     <div className="relative">
       {leading && (
-        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#94A3B8]">
+        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-tv-muted">
           {leading}
         </span>
       )}
       <input
         id={id}
-        className={`h-12 w-full rounded-xl border border-white/10 bg-[#071827] text-[15px] text-white placeholder:text-[#94A3B8]/60 hover:border-white/20 disabled:opacity-50 ${
+        className={`h-12 w-full rounded-xl border border-tv-fg/10 bg-tv-surface text-[15px] text-tv-fg placeholder:text-tv-muted/60 hover:border-tv-fg/20 disabled:opacity-50 ${
           leading ? 'pl-14' : 'pl-4'
         } ${trailing ? 'pr-12' : 'pr-4'}`}
         {...inputProps}
       />
       {trailing && <div className="absolute right-2 top-1/2 -translate-y-1/2">{trailing}</div>}
     </div>
-    {hint && <p className="mt-2 text-xs text-[#94A3B8]">{hint}</p>}
+    {hint && <p className="mt-2 text-xs text-tv-muted">{hint}</p>}
   </div>
 );
 
