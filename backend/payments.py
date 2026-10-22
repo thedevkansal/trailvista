@@ -20,6 +20,14 @@ from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from email_service import send_booking_confirmation_email
+from supabase_rest import (
+    db_headers,
+    get_current_user,
+    get_current_user_id,
+    log_error,
+    rest_url,
+    service_role_key,
+)
 from trek_prices import TREK_NAMES, TREK_PRICES
 
 logger = logging.getLogger(__name__)
@@ -57,40 +65,6 @@ def _log_env_status() -> None:
 _log_env_status()
 
 
-def _get_service_role_key() -> str:
-    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
-    if not key:
-        logger.error("SUPABASE_SERVICE_ROLE_KEY is missing")
-        raise HTTPException(status_code=500, detail="Supabase service role is not configured.")
-    return key
-
-
-def _supabase_db_headers() -> dict[str, str]:
-    """PostgREST headers for bookings table — service role only."""
-    service_key = _get_service_role_key()
-    return {
-        "apikey": service_key,
-        "Authorization": f"Bearer {service_key}",
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-        "Prefer": "return=representation",
-    }
-
-
-def _supabase_rest_url(path: str) -> str:
-    base = os.environ.get("SUPABASE_URL", "").rstrip("/")
-    return f"{base}/rest/v1/{path}"
-
-
-def _log_supabase_error(operation: str, response: requests.Response) -> None:
-    logger.error(
-        "Supabase %s failed: status=%s body=%s",
-        operation,
-        response.status_code,
-        response.text[:500],
-    )
-
-
 def get_razorpay_client() -> razorpay.Client:
     global _razorpay_client
     if _razorpay_client is None:
@@ -101,54 +75,6 @@ def get_razorpay_client() -> razorpay.Client:
             raise HTTPException(status_code=500, detail="Razorpay is not configured on the server.")
         _razorpay_client = razorpay.Client(auth=(key_id, key_secret))
     return _razorpay_client
-
-
-def _verify_supabase_jwt(token: str) -> dict[str, Any]:
-    """Validate user JWT via Auth API (anon or service key as apikey only)."""
-    supabase_url = os.environ.get("SUPABASE_URL", "").rstrip("/")
-    api_key = os.environ.get("SUPABASE_ANON_KEY") or _get_service_role_key()
-
-    try:
-        response = requests.get(
-            f"{supabase_url}/auth/v1/user",
-            headers={
-                "Authorization": f"Bearer {token}",
-                "apikey": api_key,
-            },
-            timeout=10,
-        )
-    except requests.RequestException as exc:
-        logger.error("Payment auth: Supabase user lookup failed: %s", exc)
-        raise HTTPException(status_code=502, detail="Unable to verify session.") from exc
-
-    if response.status_code != 200:
-        logger.warning(
-            "Payment auth: invalid token (status=%s, body=%s)",
-            response.status_code,
-            response.text[:200],
-        )
-        raise HTTPException(status_code=401, detail="Invalid or expired session.")
-
-    user = response.json()
-    if not user or not user.get("id"):
-        raise HTTPException(status_code=401, detail="Invalid or expired session.")
-    return user
-
-
-def get_current_user(authorization: Optional[str] = Header(None)) -> dict[str, Any]:
-    if not authorization or not authorization.startswith("Bearer "):
-        logger.warning("Payment auth: missing or invalid Authorization header")
-        raise HTTPException(status_code=401, detail="Authentication required.")
-
-    token = authorization[7:].strip()
-    if not token:
-        raise HTTPException(status_code=401, detail="Authentication required.")
-
-    return _verify_supabase_jwt(token)
-
-
-def get_current_user_id(user: dict[str, Any] = Depends(get_current_user)) -> str:
-    return user["id"]
 
 
 class CreateOrderRequest(BaseModel):
@@ -316,13 +242,13 @@ def _find_booking_by_payment_id(payment_id: str) -> Optional[dict[str, Any]]:
     logger.info("booking_lookup_started payment_id=%s", payment_id)
     try:
         response = requests.get(
-            _supabase_rest_url("bookings"),
+            rest_url("bookings"),
             params={
                 "razorpay_payment_id": f"eq.{payment_id}",
                 "select": "*",
                 "limit": "1",
             },
-            headers=_supabase_db_headers(),
+            headers=db_headers(),
             timeout=15,
         )
     except requests.RequestException as exc:
@@ -333,7 +259,7 @@ def _find_booking_by_payment_id(payment_id: str) -> Optional[dict[str, Any]]:
         ) from exc
 
     if response.status_code >= 400:
-        _log_supabase_error("booking_lookup", response)
+        log_error("booking_lookup", response)
         if response.status_code == 403 and "42501" in response.text:
             logger.error(
                 "Run supabase/migrations/002_bookings_service_role_grants.sql in Supabase SQL Editor"
@@ -362,8 +288,8 @@ def _insert_booking(booking_row: dict[str, Any]) -> tuple[dict[str, Any], bool]:
     )
     try:
         response = requests.post(
-            _supabase_rest_url("bookings"),
-            headers=_supabase_db_headers(),
+            rest_url("bookings"),
+            headers=db_headers(),
             json=booking_row,
             timeout=15,
         )
@@ -383,7 +309,7 @@ def _insert_booking(booking_row: dict[str, Any]) -> tuple[dict[str, Any], bool]:
                 rows[0].get("id"),
             )
             return rows[0], True
-        _log_supabase_error("booking_insert_empty_body", response)
+        log_error("booking_insert_empty_body", response)
         raise HTTPException(
             status_code=500,
             detail="Payment verified but booking could not be saved.",
@@ -395,7 +321,7 @@ def _insert_booking(booking_row: dict[str, Any]) -> tuple[dict[str, Any], bool]:
         if existing:
             return existing, False
 
-    _log_supabase_error("booking_insert", response)
+    log_error("booking_insert", response)
     if response.status_code == 403 and "42501" in response.text:
         logger.error(
             "Run supabase/migrations/002_bookings_service_role_grants.sql in Supabase SQL Editor"
@@ -607,7 +533,7 @@ WEBHOOK_BOOKING_EVENTS = ("payment.captured", "order.paid")
 
 def _account_contact(user_id: str) -> tuple[Optional[str], Optional[str]]:
     """Look up the account's email and name via the Supabase Auth admin API."""
-    service_key = _get_service_role_key()
+    service_key = service_role_key()
     supabase_url = os.environ.get("SUPABASE_URL", "").rstrip("/")
     try:
         response = requests.get(
