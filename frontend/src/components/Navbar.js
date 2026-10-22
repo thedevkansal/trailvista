@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, ChevronDown, Sun, Moon, Compass, Receipt, User, LogOut } from 'lucide-react';
+import { Menu, X, ChevronDown, Sun, Moon, Compass, Receipt, User, LogOut, LayoutDashboard } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { displayName, initialsOf } from '../lib/user';
+import { isAdmin } from '../lib/adminService';
 
 const ACCOUNT_LINKS = [
   { tab: 'bookings', label: 'My bookings', icon: Compass },
@@ -21,7 +22,7 @@ const Avatar = ({ name, size = 'h-9 w-9 text-xs' }) => (
   </span>
 );
 
-const ProfileMenu = ({ name, email, onLogout }) => {
+const ProfileMenu = ({ name, email, onLogout, showAdmin }) => {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   const location = useLocation();
@@ -85,6 +86,17 @@ const ProfileMenu = ({ name, email, onLogout }) => {
                   {label}
                 </Link>
               ))}
+              {showAdmin && (
+                <Link
+                  role="menuitem"
+                  to="/admin"
+                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white hover:bg-white/5"
+                  data-testid="nav-admin-link"
+                >
+                  <LayoutDashboard className="h-4 w-4 text-[#94A3B8]" />
+                  Admin
+                </Link>
+              )}
             </div>
             <div className="border-t border-white/10 p-1.5">
               <button
@@ -272,6 +284,7 @@ const Navbar = () => {
                   <ProfileMenu
                     name={getUserDisplayName()}
                     email={user.email}
+                    showAdmin={isAdmin(user)}
                     onLogout={async () => {
                       await logout();
                       navigate('/');
@@ -356,6 +369,17 @@ const Navbar = () => {
                           {label}
                         </Link>
                       ))}
+                      {isAdmin(user) && (
+                        <Link
+                          to="/admin"
+                          onClick={() => setIsOpen(false)}
+                          className="flex items-center gap-3 tv-navbar-text"
+                          data-testid="mobile-admin-link"
+                        >
+                          <LayoutDashboard className="h-4 w-4 text-[#94A3B8]" />
+                          Admin
+                        </Link>
+                      )}
                       <Link
                         to="/treks"
                         onClick={() => setIsOpen(false)}
