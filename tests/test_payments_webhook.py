@@ -245,3 +245,37 @@ def test_razorpay_order_fetch_failure_returns_502_for_retry(harness):
 
     assert resp.status_code == 502
     assert supabase.inserted == []
+
+
+def test_webhook_takes_the_seat_once_with_verify(harness):
+    supabase = harness.configure(make_order(departure_date="2026-02-15"))
+
+    post_webhook(harness, event())
+    post_webhook(harness, event("order.paid", order=make_order(departure_date="2026-02-15")))
+    harness.client.post(
+        "/payments/verify",
+        json={
+            "razorpay_order_id": ORDER_ID,
+            "razorpay_payment_id": PAYMENT_ID,
+            "razorpay_signature": sign(),
+            "trek_id": CHEAP_TREK,
+        },
+    )
+
+    assert supabase.departure("2026-02-15")["seats_booked"] == 1
+    assert len(supabase.inserted) == 1
+
+
+def test_webhook_for_full_departure_records_overbooked_without_email(harness):
+    supabase = harness.configure(
+        make_order(departure_date="2026-02-15"),
+        departures=[make_departure("2026-02-15", capacity=8, seats_booked=8)],
+    )
+
+    resp = post_webhook(harness, event())
+
+    assert resp.status_code == 200
+    assert resp.json()["created"] is True
+    assert supabase.rows[0]["booking_status"] == "overbooked"
+    assert supabase.departure("2026-02-15")["seats_booked"] == 8
+    assert harness.sent_emails == []

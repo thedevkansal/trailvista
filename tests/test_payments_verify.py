@@ -198,3 +198,62 @@ def test_invalid_departure_date_is_dropped(harness):
 
     assert resp.status_code == 200
     assert supabase.inserted[0]["departure_date"] is None
+
+
+def test_verified_payment_takes_one_seat(harness):
+    supabase = harness.configure(make_order(departure_date="2026-03-01"))
+
+    first = harness.client.post("/payments/verify", json=verify_body())
+    second = harness.client.post("/payments/verify", json=verify_body())
+
+    assert first.status_code == second.status_code == 200
+    assert first.json()["booking"]["booking_status"] == "confirmed"
+    assert supabase.departure("2026-03-01")["seats_booked"] == 1
+    assert supabase.departure("2026-02-15")["seats_booked"] == 0
+
+
+def test_booking_goes_through_record_paid_booking_rpc(harness):
+    supabase = harness.configure(make_order(departure_date="2026-03-01"))
+
+    harness.client.post("/payments/verify", json=verify_body())
+
+    rpc_calls = [r for r in supabase.requests if r[1].endswith("/rest/v1/rpc/record_paid_booking")]
+    assert len(rpc_calls) == 1
+    args = rpc_calls[0][2]
+    assert args["p_departure_date"] == "2026-03-01"
+    assert args["p_amount"] == TREK_PRICES[CHEAP_TREK]
+    # No direct writes to bookings that could skip the seat count.
+    assert not any(method == "POST" and url.endswith("/rest/v1/bookings") for method, url, _ in supabase.requests)
+
+
+def test_payment_for_full_departure_is_kept_as_overbooked(harness):
+    supabase = harness.configure(
+        make_order(departure_date="2026-03-01"),
+        departures=[make_departure("2026-03-01", capacity=10, seats_booked=10)],
+    )
+
+    resp = harness.client.post("/payments/verify", json=verify_body())
+
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["booking"]["booking_status"] == "overbooked"
+    assert "filled up" in data["message"]
+    assert data["email_sent"] is False
+    assert harness.sent_emails == []
+    assert supabase.departure("2026-03-01")["seats_booked"] == 10
+    assert len(supabase.inserted) == 1
+
+
+def test_booking_rpc_failure_returns_500(harness, monkeypatch):
+    import payments
+
+    harness.configure(make_order(departure_date="2026-03-01"))
+    monkeypatch.setattr(
+        payments.requests, "post", lambda *a, **kw: FakeResponse(404, {"message": "function not found"})
+    )
+
+    resp = harness.client.post("/payments/verify", json=verify_body())
+
+    assert resp.status_code == 500
+    assert resp.json()["detail"] == "Payment verified but booking could not be saved."
+    assert harness.sent_emails == []
