@@ -63,11 +63,20 @@ async function authHeaders() {
   };
 }
 
-export async function createPaymentOrder({ trekId, departureDate }) {
+// The server prices the order (trek price less any discount); the client
+// never sends an amount.
+export async function createPaymentOrder({ trekId, departureDate, couponCode }) {
   return apiPost('/api/payments/create-order', {
     trek_id: trekId,
     departure_date: departureDate || null,
+    coupon_code: couponCode || null,
   });
+}
+
+// Check a discount code for a trek. Resolves to
+// { code, original_amount, discount_amount, final_amount } in rupees.
+export async function validateCoupon({ code, trekId }) {
+  return apiPost('/api/coupons/validate', { code, trek_id: trekId }, 'Could not check this code.');
 }
 
 export async function verifyPayment({
