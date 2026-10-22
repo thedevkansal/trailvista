@@ -6,6 +6,7 @@ import {
   ChevronDown, Check, X, ShieldAlert, MessageCircle, Info
 } from 'lucide-react';
 import EnquiryModal from '../components/EnquiryModal';
+import CouponField from '../components/CouponField';
 import { RevealHeading, EASE_OUT } from '../components/motion';
 import { treks, reviews as allReviews } from '../data/treksData';
 import { useAuth } from '../context/AuthContext';
@@ -14,6 +15,7 @@ import { departureOptions, firstOpenDeparture, seatsLabel, FEW_SEATS } from '../
 import { fetchDepartures } from '../lib/departureService';
 import {
   createPaymentOrder,
+  validateCoupon,
   verifyPayment,
   openRazorpayCheckout,
   AuthRequiredError,
@@ -37,9 +39,12 @@ const TrekDetail = () => {
   const [showBookingDialog, setShowBookingDialog] = useState(false);
   // Seat inventory rows for this trek; null until loaded (or if loading failed).
   const [inventory, setInventory] = useState(null);
+  // Discount checked by the server: { code, original_amount, discount_amount, final_amount }.
+  const [appliedCoupon, setAppliedCoupon] = useState(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setAppliedCoupon(null);
   }, [id]);
 
   const loadInventory = useCallback(() => {
@@ -150,7 +155,11 @@ const TrekDetail = () => {
 
     try {
       await loadRazorpay();
-      const order = await createPaymentOrder({ trekId: trek.id, departureDate: selectedDate || null });
+      const order = await createPaymentOrder({
+        trekId: trek.id,
+        departureDate: selectedDate || null,
+        couponCode: appliedCoupon?.code,
+      });
 
       openRazorpayCheckout({
         order,
@@ -164,7 +173,8 @@ const TrekDetail = () => {
               razorpayPaymentId: response.razorpay_payment_id,
               razorpaySignature: response.razorpay_signature,
               trekId: trek.id,
-              amount: trek.price,
+              // What the server charged (after any discount), in rupees.
+              amount: order.amount / 100,
               customerName: user?.profile?.full_name || user?.user_metadata?.full_name,
               departureDate: selectedDate,
             });
@@ -233,6 +243,31 @@ const TrekDetail = () => {
 
   const formatDate = (dateStr, opts = { day: 'numeric', month: 'short', year: 'numeric' }) =>
     new Date(dateStr).toLocaleDateString('en-IN', opts);
+
+  const applyCoupon = async (code) => {
+    if (!user) {
+      navigate('/login', { state: { from: location.pathname } });
+      return;
+    }
+    try {
+      setAppliedCoupon(await validateCoupon({ code, trekId: trek.id }));
+    } catch (err) {
+      if (err instanceof AuthRequiredError) {
+        navigate('/login', { state: { from: location.pathname } });
+        return;
+      }
+      throw err;
+    }
+  };
+
+  const price = appliedCoupon ? appliedCoupon.final_amount : trek.price;
+  const formatPrice = (amount) => `₹${Number(amount).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+  const couponProps = {
+    applied: appliedCoupon,
+    onApply: applyCoupon,
+    onRemove: () => setAppliedCoupon(null),
+    disabled: paymentLoading || !!bookingSuccess,
+  };
 
   const openEnquiry = () => {
     if (!user) {
@@ -452,6 +487,11 @@ const TrekDetail = () => {
                   );
                 })}
               </div>
+              {departures.length > 0 && (
+                <div className="mt-8 max-w-md lg:hidden">
+                  <CouponField {...couponProps} idPrefix="coupon-mobile" />
+                </div>
+              )}
               {departures.length === 0 && (
                 <p className="text-[#94A3B8]" data-testid="no-upcoming-departures">
                   No upcoming departures are scheduled yet. Send us an enquiry and we'll tell you when the next batch opens.
@@ -543,11 +583,16 @@ const TrekDetail = () => {
           {/* Booking card, sticky on desktop */}
           <div className="lg:col-span-4">
             <div className="sticky top-40 hidden rounded-[28px] border border-white/10 bg-[#071827] p-7 lg:block">
-              <p className="text-sm text-[#94A3B8]">From</p>
+              <p className="text-sm text-[#94A3B8]">{appliedCoupon ? 'Your price' : 'From'}</p>
               <p className="tv-num mt-1 font-display text-5xl font-medium tracking-tight text-white">
-                ₹{trek.price.toLocaleString('en-IN')}
+                {formatPrice(price)}
               </p>
-              <p className="mt-1 text-sm text-[#94A3B8]">per person, all inclusive</p>
+              <p className="mt-1 text-sm text-[#94A3B8]">
+                {appliedCoupon && (
+                  <span className="tv-num mr-2 line-through">{formatPrice(trek.price)}</span>
+                )}
+                per person, all inclusive
+              </p>
 
               {selectedDate && (
                 <div className="mt-6 border-t border-white/10 pt-6">
@@ -569,6 +614,10 @@ const TrekDetail = () => {
                   </button>
                 </div>
               )}
+
+              <div className="mt-6 border-t border-white/10 pt-6">
+                <CouponField {...couponProps} idPrefix="coupon-desktop" />
+              </div>
 
               <AnimatePresence mode="wait">
                 {paymentError && (
@@ -712,8 +761,10 @@ const TrekDetail = () => {
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="tv-num font-display text-xl font-medium text-white">
-              ₹{trek.price.toLocaleString('en-IN')}
-              <span className="ml-1 font-sans text-xs font-normal text-[#94A3B8]">/ person</span>
+              {formatPrice(price)}
+              <span className="ml-1 font-sans text-xs font-normal text-[#94A3B8]">
+                {appliedCoupon ? `/ person with ${appliedCoupon.code}` : '/ person'}
+              </span>
             </p>
             {selectedDate && (
               <p className="tv-num truncate text-xs text-[#94A3B8]">
