@@ -1,67 +1,12 @@
-import { supabase } from './supabaseClient';
+import { AuthRequiredError, apiRequest } from './apiClient';
 
-const BACKEND_URL = (process.env.REACT_APP_BACKEND_URL || '').replace(/\/$/, '');
+export { AuthRequiredError };
 
 export const VERIFY_FAILED_MESSAGE =
   'Payment succeeded but booking verification failed. Please contact support.';
 
-export class AuthRequiredError extends Error {
-  constructor(message = 'Please login to book this trek') {
-    super(message);
-    this.name = 'AuthRequiredError';
-  }
-}
-
-async function getAccessToken() {
-  const { data: { session }, error } = await supabase.auth.getSession();
-  if (error) {
-    throw new Error(error.message || 'Failed to read session.');
-  }
-  const token = session?.access_token;
-  if (!token) {
-    throw new AuthRequiredError();
-  }
-  return token;
-}
-
-async function parseResponse(res) {
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const detail = data.detail;
-    const message =
-      typeof detail === 'string'
-        ? detail
-        : Array.isArray(detail)
-          ? detail.map((d) => d.msg || d.message).join(', ')
-          : data.message || 'Request failed';
-    throw new Error(message);
-  }
-  return data;
-}
-
-async function apiPost(path, body, networkErrorMessage = 'Could not reach payment server.') {
-  if (!BACKEND_URL) throw new Error('Payment backend is not configured.');
-  const headers = await authHeaders();
-  let res;
-  try {
-    res = await fetch(`${BACKEND_URL}${path}`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(body),
-    });
-  } catch {
-    throw new Error(networkErrorMessage);
-  }
-  return parseResponse(res);
-}
-
-async function authHeaders() {
-  const accessToken = await getAccessToken();
-  return {
-    'Content-Type': 'application/json',
-    Authorization: `Bearer ${accessToken}`,
-  };
-}
+const apiPost = (path, body, networkErrorMessage = 'Could not reach payment server.') =>
+  apiRequest('POST', path, { body, networkErrorMessage });
 
 // The server prices the order (trek price less any discount); the client
 // never sends an amount.
