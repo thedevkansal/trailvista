@@ -1,423 +1,279 @@
-# 🏔️ TrailVista Expeditions
+# TrailVista
 
-> **A Premium Full-Stack Trekking & Adventure Travel Booking Platform.**  
-> Crafted with FastAPI, React, Supabase Auth/Database, Razorpay, and modern cinematic UI design principles.
+Book Himalayan treks online: browse routes, pick a departure date, and pay securely with Razorpay.
 
----
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-[![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com)
-[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
-[![Supabase](https://img.shields.io/badge/Supabase-1C1C1C?style=for-the-badge&logo=supabase&logoColor=3ECF8E)](https://supabase.com)
-[![Razorpay](https://img.shields.io/badge/Razorpay-02042B?style=for-the-badge&logo=razorpay&logoColor=0ea5e9)](https://razorpay.com)
-[![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com)
-[![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://render.com)
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://javascript.com)
+<!-- TODO: add a CI build badge once a workflow exists. Version is not published; frontend/package.json is 0.1.0. -->
 
----
+## Overview
 
-### 🌐 Quick Links
-- **Live Demo (Frontend):** [trailvista.vercel.app](https://trailvista.vercel.app/)
-- **API Sandbox (Backend Docs):** [trailvista.onrender.com/docs](https://trailvista.onrender.com/docs)
-- **GitHub Repository:** [github.com/thedevkansal/trailvista](https://github.com/thedevkansal/trailvista)
+TrailVista is a full-stack booking site for a trekking and expedition company. Trekkers can discover treks, sign in with email or Google, and pay for a fixed departure. The React frontend talks to Supabase for auth and to a FastAPI backend that creates Razorpay orders, verifies payments, records bookings, and emails receipts. Prices live on the server, so the client can't change what gets charged.
 
----
+## Demo
 
-## 🌍 Product Overview
+- Live site: <https://trailvista.vercel.app>
+- API docs (Swagger): <https://trailvista.onrender.com/docs>
 
-TrailVista is a production-grade booking engine tailored for wilderness expeditions and high-altitude trekking brands. It shifts away from generic "travel agency templates" to deliver an immersive, high-trust, and high-conversion client experience. 
+| Home | Trek detail | Booking |
+| :---: | :---: | :---: |
+| ![Home page](docs/screenshots/home.png) | ![Trek detail page](docs/screenshots/trek-detail.png) | ![Booking checkout](docs/screenshots/booking.png) |
 
-- **Discover Treks:** Browse handpicked Himalayan expeditions with granular filters (difficulty, season, duration, region).
-- **Interactive Visual Storytelling:** Cinematic media integrations, bento-style photo galleries, and testimonial marquees.
-- **Dynamic Departure Selection:** Pick from fixed departures dates with real-time slot indicators.
-- **Secure payment checkout:** Direct client-side Razorpay integrations verified securely backend-side.
-- **Hassle-free Authentication:** Supabase-managed signups with email verification, duplicate-user prevention, and password recovery flows.
-- **SMTP transactional Mailer:** Automated HTML email receipts triggered on verified payment completion.
+<!-- TODO: add a short GIF of the booking flow -->
 
----
+## Features
 
-## ✨ Feature Showcase
+- **Trek discovery:** search and filter by difficulty, season, duration, and region. Destination, category, and expedition pages are included.
+- **Departure dates:** fixed departures with slot indicators.
+- **Auth:** email and password signup with verification, Google sign-in, and password recovery (Supabase Auth with PKCE).
+- **Payments:** Razorpay checkout in INR. The server verifies the HMAC-SHA256 signature, and a Razorpay webhook acts as a backup.
+- **Bookings:** each paid booking is saved to Supabase Postgres, and an account page shows upcoming and past bookings and payments.
+- **Email receipts:** HTML booking confirmations are sent through Resend, or through SMTP when Resend isn't configured.
+- **Enquiries:** contact and per-trek enquiry forms are rate limited to 5 per client every 15 minutes and 200 globally per hour.
+- **Keep-alive cron:** a daily Vercel Cron job pings Supabase so a free-tier project doesn't pause.
+- **Content pages:** blog, gallery, reviews, FAQ, safety, and the legal pages. Light and dark themes.
 
-| Feature | Icon/Emoji | Description | Status |
-| :--- | :---: | :--- | :---: |
-| **Authentication & Profile** | 🔐 | Duplicate signup checks, verification email triggers, and session recovery. | **Production Ready** |
-| **Trek Discovery** | 🧭 | Granular filters for Beginner/Winter/Summer/Snow trails with search bar. | **Production Ready** |
-| **Date Selection** | 📅 | Interactive date selector showing seat capacities per batch. | **Production Ready** |
-| **Razorpay Checkout** | 💳 | Seamless native payments overlay configured in INR. | **Production Ready** |
-| **Backend Verification** | 🛡️ | Razorpay signature validation and order status logging via Python HMAC-SHA256. | **Production Ready** |
-| **Confirmation Mails** | ✉️ | SMTP mailer dispatching detailed HTML transaction invoices. | **Production Ready** |
-| **Password Reset** | 🔑 | Password recovery session routing using redirect callback parameters. | **Production Ready** |
-| **Bento Gallery** | 🖼️ | A cinematic grid with category chips and keyboard-controlled lightbox. | **Production Ready** |
-| **Legal Agreements** | 📄 | Standard Privacy Policy and Terms and Conditions pages. | **Production Ready** |
-| **Responsive UI** | 📱 | Handheld-optimized components with mobile sticky booking CTAs. | **Production Ready** |
-
----
-
-## 🧱 Tech Stack
-
-### Frontend
-- **React (v18):** Core component-driven view engine.
-- **React Router Dom (v6):** Client-side path routing.
-- **Framer Motion:** Staggered transitions, hover scale boosts, and modal entries.
-- **Tailwind CSS:** Responsive layouts, utility classes, and glassmorphic panels.
-- **Supabase Client SDK:** Direct communication for Auth status and DB callbacks.
-
-### Backend
-- **FastAPI:** High-performance, ASGI-compatible REST framework.
-- **Python (v3.10+):** Application scripting language.
-- **Uvicorn:** Lightweight ASGI web server.
-- **Razorpay SDK:** Payment creation and verification tools.
-- **SMTPLIB:** Native SMTP library supporting SSL/TLS connection tunnels.
-
-### Infrastructure
-- **Vercel:** Frontend hosting with edge performance.
-- **Render:** Dockerized or native Python backend service container.
-- **Supabase:** PostgreSQL database and OAuth authentication gateway.
-- **Gmail SMTP / Custom Server:** Transactional mail server gateway.
-
----
-
-## 🗺️ System Architecture
-
-### High-Level Architecture Flow
-```mermaid
-graph TD
-    User([User Browser]) <--> |HTTP / JSON| Frontend[React App - Vercel]
-    Frontend <--> |Auth / JWT API| SupabaseAuth[Supabase Auth]
-    Frontend --> |Razorpay Overlay| RazorpayAPI[Razorpay Payment Gateway]
-    Frontend --> |POST /api/payments| Backend[FastAPI Server - Render]
-    Backend <--> |Verification JWT| SupabaseAuth
-    Backend --> |PostgREST Representational DB Writes| SupabaseDB[Supabase PostgreSQL]
-    Backend --> |SMTP SMTP/TLS| MailServer[Gmail / Custom SMTP Server]
-    MailServer --> |HTML Invoice| UserEmail([User Email Inbox])
-```
-
-### Auth & Signup Flow
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Trekker
-    participant FE as React Frontend
-    participant BE as FastAPI Backend
-    participant SU as Supabase Auth
-
-    alt Continue with Google
-        User->>FE: Click "Continue with Google"
-        FE->>SU: signInWithOAuth(google)
-        SU-->>FE: Redirect to /auth/callback?code=...
-    else Email & password
-        User->>FE: Fill email & signup password
-        FE->>SU: Create user account (signUp)
-        SU-->>User: Send confirmation link to email
-        FE-->>User: Show generic "Check your email" (never reveals if the email exists)
-        User->>FE: Open link, /auth/callback?code=...
-    end
-    FE->>SU: supabase-js exchanges the PKCE code for a session
-    SU->>SU: on_auth_user_created trigger creates the profiles row
-```
-
-### Booking & Payment Flow
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Trekker
-    participant FE as React Frontend
-    participant BE as FastAPI Backend
-    participant RZ as Razorpay Gateway
-    participant DB as Supabase DB
-    participant Mail as SMTP Server
-
-    User->>FE: Choose date & click "Book Now"
-    FE->>BE: POST /api/payments/create-order {trek_id}
-    Note over BE: Read price from config, create Razorpay Order
-    BE-->>FE: Return order_id, amount, currencies
-    FE->>User: Open Razorpay checkout modal
-    User->>RZ: Provide payment info & authorize
-    RZ-->>FE: Return razorpay_payment_id, signature
-    FE->>BE: POST /api/payments/verify {payment_id, signature, order_id, trek_id}
-    Note over BE: Validate SHA256 signature using RAZORPAY_KEY_SECRET
-    alt Signature Valid
-        BE->>DB: Insert booking row (payment_status: paid, booking_status: confirmed)
-        DB-->>BE: Booking ID confirmed
-        BE->>Mail: Send detailed HTML receipt to trekker
-        BE-->>FE: Return {success: true, message: "Booking confirmed"}
-        FE-->>User: Show "Booking Successful! check email receipt."
-    else Signature Invalid
-        BE-->>FE: Return HTTP 400 Bad Request
-        FE-->>User: Show "Payment verification failed"
-    end
-```
-
-### Password Reset Flow
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Trekker
-    participant FE as React Frontend
-    participant SU as Supabase Auth
-
-    User->>FE: Click "Forgot Password" & enter email
-    FE->>SU: Request password recovery link (resetPasswordForEmail)
-    SU-->>User: Send link containing access_token to user email
-    User->>SU: Click recovery link
-    Note over SU: Authenticates user session, redirects to /auth/callback?type=recovery
-    SU->>FE: Mounts recovery route with session context
-    FE->>User: Render secure "Reset Password" input form
-    User->>FE: Type new password & submit
-    FE->>SU: Update password (updateUser)
-    SU-->>FE: Update success
-    FE-->>User: Show "Password updated. You can now login."
-```
-
-### Email System Flow
-```mermaid
-graph LR
-    Booking[Verified Booking Row] --> |PostgREST Payload| BE[FastAPI backend]
-    BE --> |Format HTML template with prices & details| Template[Email Template]
-    Template --> |SMTP client TLS| SMTP[SMTP Host: SMTP_PORT]
-    SMTP --> |Send Mail| Deliver[Trekker Inbox]
-```
-
----
-
-## 📂 Folder Structure
-
-```bash
-trailvista/
-├── backend/                       # FastAPI Python Backend
-│   ├── .env                       # Backend local environment keys (never committed)
-│   ├── email_service.py           # Resend/SMTP delivery & HTML templates
-│   ├── enquiries.py               # Contact & trek enquiry endpoint (rate limited)
-│   ├── payments.py                # Razorpay checkout & signature verification routers
-│   ├── requirements.txt           # Python application dependencies
-│   ├── server.py                  # Main uvicorn server startup and CORS middlewares
-│   └── trek_prices.py             # Server-side pricing catalog map
-├── frontend/                      # React SPA Frontend
-│   ├── .env                       # Frontend public keys (never committed)
-│   ├── public/                    # Static assets
-│   │   ├── team/                  # Team member photos (local uploads)
-│   │   └── logo.png               # Brand logo
-│   ├── src/                       # Source files
-│   │   ├── components/            # Shared components (Navbar, Footer, GoogleSignInButton)
-│   │   ├── context/               # AuthContext.js, ThemeContext.js
-│   │   ├── data/                  # blogData.js, treksData.js
-│   │   ├── lib/                   # supabaseClient, paymentService, enquiryService, authRedirect
-│   │   ├── pages/                 # Home, AllTreks, TrekDetail, About, Blog, etc.
-│   │   ├── App.js                 # App routes registry
-│   │   ├── index.js               # React mount root
-│   │   └── index.css              # Styling sheets and theme tokens
-│   ├── api/keep-alive.js          # Vercel Cron target that keeps Supabase awake
-│   ├── vercel.json                # Cron schedule & security headers
-│   └── package.json               # Frontend dependencies
-├── tests/                         # Backend pytest suites
-├── supabase/                      # Database configuration & scripts
-│   └── migrations/                # Database tables, schemas, and policy definitions
-├── render.yaml                    # Render cluster deployment blueprint
-└── README.md                      # Comprehensive user documentation
-```
-
----
-
-## ⚙️ Environment Variables
-
-### Frontend Configuration
-Create a `.env` file inside the `frontend/` directory:
-
-| Variable | Description | Example |
-| :--- | :--- | :--- |
-| `REACT_APP_SUPABASE_URL` | Your Supabase project URL | `https://xyz.supabase.co` |
-| `REACT_APP_SUPABASE_ANON_KEY` | Supabase Client public API Key | `eyJhbGciOiJIUzI1NiIsInR...` |
-| `REACT_APP_BACKEND_URL` | Base endpoint of your backend API | `http://localhost:8000` |
-| `REACT_APP_RAZORPAY_KEY_ID` | Public Razorpay key ID | `rzp_test_xyz123` |
-
-### Backend Configuration
-Create a `.env` file inside the `backend/` directory:
-
-| Variable | Description | Example |
-| :--- | :--- | :--- |
-| `SUPABASE_URL` | Your Supabase project URL | `https://xyz.supabase.co` |
-| `SUPABASE_SERVICE_ROLE_KEY` | Admin bypass key (must NEVER be exposed to frontend) | `eyJhbGciOiJIUzI1Ni...` |
-| `SUPABASE_ANON_KEY` | Client public API Key | `eyJhbGciOiJIUzI1...` |
-| `RAZORPAY_KEY_ID` | Public Razorpay key ID | `rzp_test_xyz123` |
-| `RAZORPAY_KEY_SECRET` | Private Razorpay API secret key | `ABC123secretXYZ` |
-| `SMTP_HOST` | Transactional email SMTP host | `smtp.gmail.com` |
-| `SMTP_PORT` | Port number of SMTP | `587` |
-| `SMTP_USER` | SMTP credentials email username | `hello@trailvista.com` |
-| `SMTP_PASS` | App passcode / secret key | `abcd efgh ijkl mnop` |
-| `SMTP_FROM_EMAIL` | Display sender email | `bookings@trailvista.com` |
-| `SMTP_FROM_NAME` | Display sender name | `TrailVista Bookings` |
-| `CORS_ORIGINS` | Permitted frontend origin hosts (comma-separated) | `http://localhost:3000` |
-| `RESEND_API_KEY` | Resend API key for production booking email delivery | `re_123456789` |
-| `EMAIL_FROM` | Verified Resend sender email address | `bookings@trailvista.com` |
-| `RAZORPAY_WEBHOOK_SECRET` | Secret set on the Razorpay webhook (`/api/payments/webhook`) | `whsec_xyz` |
-| `ENQUIRY_NOTIFY_EMAIL` | Inbox that receives contact/trek enquiries (optional) | `team@trailvista.com` |
-
-> [!CAUTION]
-> The `SUPABASE_SERVICE_ROLE_KEY` has full administrative database privileges, bypassing Row Level Security (RLS). Never add it to your frontend `.env` file. Do not commit `.env` files to git.
-
----
-
-## 🚀 Local Setup Guide
-
-Follow these steps to run both the frontend and backend servers on your machine.
+## Getting Started
 
 ### Prerequisites
-- Node.js 24.x
-- Python (v3.10+)
-- Git
 
-### 1. Clone the Repository
+| Tool | Version | Notes |
+| :--- | :--- | :--- |
+| Node.js | 24.x | Pinned in `frontend/package.json` `engines` |
+| npm | Ships with Node | |
+| Python | 3.11+ | Render runs 3.11.12 |
+| Supabase project | — | For auth and Postgres |
+| Razorpay account | — | Test mode keys work locally |
+
+### Installation
+
 ```bash
 git clone https://github.com/thedevkansal/trailvista.git
 cd trailvista
 ```
 
-### 2. Backend Setup
-1. Open a new terminal in the `backend` folder:
-   ```bash
-   cd backend
-   ```
-2. Create and activate a python virtual environment:
-   ```bash
-   python -m venv venv
-   # On Windows:
-   .\venv\Scripts\activate
-   # On macOS/Linux:
-   source venv/bin/activate
-   ```
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Create your `.env` file using the configuration schema above.
-5. Run the server:
-   ```bash
-   python -m uvicorn server:app --reload --port 8000
-   ```
+Backend (macOS/Linux):
 
-### 3. Frontend Setup
-1. Open a new terminal in the `frontend` folder:
-   ```bash
-   cd frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Create your `.env` file using the configuration schema above.
-4. Run the development server:
-   ```bash
-   npm start
-   ```
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
 
-### 4. Verification Check
-Test the backend connectivity by opening your browser to:
-`http://localhost:8000/health` (should return `{"status": "ok"}`)
+Backend (Windows PowerShell):
 
----
+```powershell
+cd backend
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-## ☁️ Deployment Guide
+Frontend (in a second terminal, from the repo root):
 
-### Frontend on Vercel
-1. Import your `trailvista` project in the Vercel Dashboard.
-2. Select `frontend` as the root directory.
-3. Configure the build commands:
-   - **Framework Preset:** Create React App (or Other)
-   - **Build Command:** `npm run build`
-4. Add all environment variables listed under the Frontend env table.
-5. Click **Deploy**.
+```bash
+cd frontend
+npm install
+```
 
-### Backend on Render
-1. Create a new **Web Service** on Render.
-2. Connect your repository.
-3. Set the **Root Directory** to `backend`.
-4. Configure service parameters:
-   - **Environment:** `Python`
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `python -m uvicorn server:app --host 0.0.0.0 --port 8000`
-5. Under Environment variables, upload all values from the Backend env table.
-6. Configure the **Health Check Path** to `/health`.
+Database: open the Supabase SQL editor and run every file in `supabase/migrations/` in numeric order (`001_` through `008_`).
 
-### Supabase Settings
-1. **Authentication Redirects:** Add `http://localhost:3000/auth/callback` and your production URL callback endpoints under Authentication -> URL Configuration.
-2. **Migrations:** Run every file in `supabase/migrations/` in order in the SQL editor (they are safe to re-run).
-3. **Google sign-in:** Create an OAuth client (Web application) in Google Cloud Console with the redirect URI `https://<project-ref>.supabase.co/auth/v1/callback`, then paste its client ID and secret under Authentication -> Sign In / Providers -> Google.
-4. **SMTP configuration:** Enable custom SMTP in your Supabase dashboard to prevent email signup limits.
-5. **Keep-alive cron:** Free-tier Supabase projects pause after 7 days of inactivity. `frontend/vercel.json` schedules a daily Vercel Cron job that calls `frontend/api/keep-alive.js`, which calls the `public.keep_alive()` RPC (run `supabase/migrations/003_keep_alive_rpc.sql` once in the SQL editor). It reuses the `REACT_APP_SUPABASE_URL` / `REACT_APP_SUPABASE_ANON_KEY` env vars; optionally set `CRON_SECRET` in Vercel to lock the endpoint to cron calls only.
+### Configuration
 
----
+Create `backend/.env` for the backend and `frontend/.env.local` for the frontend. Both are git-ignored.
 
-## 📖 API Documentation
+> [!CAUTION]
+> `SUPABASE_SERVICE_ROLE_KEY` bypasses Row Level Security. Keep it in `backend/.env` only. Never put it in the frontend.
 
-The backend service runs a FastAPI gateway. The full interactive Swagger dashboard is mounted at `/docs` when running the server.
+**Backend (`backend/.env`)**
 
-| Method | Path | Auth Required | Description |
+| Name | Description | Example |
+| :--- | :--- | :--- |
+| `SUPABASE_URL` | Supabase project URL | `https://<PROJECT_REF>.supabase.co` |
+| `SUPABASE_ANON_KEY` | Public anon key, used to validate user JWTs | `<SUPABASE_ANON_KEY>` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Service role key for writing bookings and enquiries | `<SUPABASE_SERVICE_ROLE_KEY>` |
+| `RAZORPAY_KEY_ID` | Razorpay key ID | `rzp_test_<KEY_ID>` |
+| `RAZORPAY_KEY_SECRET` | Razorpay key secret, used to sign and verify orders | `<RAZORPAY_KEY_SECRET>` |
+| `RAZORPAY_WEBHOOK_SECRET` | Secret set on the `/api/payments/webhook` webhook in Razorpay | `<RAZORPAY_WEBHOOK_SECRET>` |
+| `CORS_ORIGINS` | Comma-separated allowed origins | `http://localhost:3000` |
+| `RESEND_API_KEY` | Optional. When set, email goes through Resend instead of SMTP | `re_<RESEND_API_KEY>` |
+| `EMAIL_FROM` | Verified sender for Resend | `bookings@<YOUR_DOMAIN>` |
+| `SMTP_HOST` | SMTP host, used when Resend isn't set | `smtp.gmail.com` |
+| `SMTP_PORT` | SMTP port | `587` |
+| `SMTP_USER` | SMTP username | `<SMTP_USER>` |
+| `SMTP_PASS` | SMTP password or app password | `<SMTP_PASS>` |
+| `SMTP_FROM_EMAIL` | Sender address for SMTP | `bookings@<YOUR_DOMAIN>` |
+| `SMTP_FROM_NAME` | Sender display name | `TrailVista Expeditions` |
+| `SMTP_SUPPORT_EMAIL` | Support email shown in receipts | `support@<YOUR_DOMAIN>` |
+| `SMTP_SUPPORT_PHONE` | Support phone shown in receipts | `+91 <PHONE>` |
+| `TRAILVISTA_SITE_URL` | Site link shown in receipts | `https://trailvista.vercel.app` |
+| `ENQUIRY_NOTIFY_EMAIL` | Optional. Inbox that receives enquiry notifications | `team@<YOUR_DOMAIN>` |
+
+`CORS_ORIGINS` defaults to `http://localhost:3000,http://localhost:5173` if you leave it unset.
+
+**Frontend (`frontend/.env.local`)**
+
+| Name | Description | Example |
+| :--- | :--- | :--- |
+| `REACT_APP_SUPABASE_URL` | Supabase project URL | `https://<PROJECT_REF>.supabase.co` |
+| `REACT_APP_SUPABASE_ANON_KEY` | Supabase anon key | `<SUPABASE_ANON_KEY>` |
+| `REACT_APP_BACKEND_URL` | Backend base URL | `http://localhost:8000` |
+| `REACT_APP_RAZORPAY_KEY_ID` | Razorpay key ID. Checkout is disabled without it | `rzp_test_<KEY_ID>` |
+| `REACT_APP_RAZORPAY_CONFIG_ID` | Optional. Razorpay checkout config ID | `config_<ID>` |
+
+**Vercel only (keep-alive cron)**
+
+| Name | Description | Example |
+| :--- | :--- | :--- |
+| `CRON_SECRET` | Optional. Restricts `/api/keep-alive` to Vercel Cron calls | `<RANDOM_STRING>` |
+
+**Supabase dashboard**
+
+- Under Authentication → URL Configuration, add `http://localhost:3000/auth/callback` and your production `/auth/callback` URL as redirect URLs.
+- For Google sign-in, create a Google OAuth web client whose redirect URI is `https://<PROJECT_REF>.supabase.co/auth/v1/callback`. Then add its client ID and secret under Authentication → Sign In / Providers → Google.
+
+## Usage
+
+Start the backend from `backend/` with the venv active:
+
+```bash
+python -m uvicorn server:app --reload --port 8000
+```
+
+Start the frontend from `frontend/`:
+
+```bash
+npm start
+```
+
+The app opens at <http://localhost:3000>. Interactive API docs are at <http://localhost:8000/docs>.
+
+Health check:
+
+```bash
+curl http://localhost:8000/health
+```
+
+```json
+{"status":"ok"}
+```
+
+Submit an enquiry (this writes a row to Supabase):
+
+```bash
+curl -X POST http://localhost:8000/api/enquiries -H "Content-Type: application/json" -d '{"source":"contact","name":"Test User","email":"test@example.com","phone":"+91 9000000000","subject":"general"}'
+```
+
+```json
+{"success":true}
+```
+
+Build the frontend for production:
+
+```bash
+npm run build
+```
+
+### API endpoints
+
+| Method | Path | Auth | Purpose |
 | :--- | :--- | :---: | :--- |
-| **GET** | `/health` | No | Returns the general health status of the API service. |
-| **GET** | `/api/` | No | Root endpoint greeting. |
-| **GET** | `/api/auth/check-user` | No | Check if a user with query parameter `email` already exists in Supabase DB. |
-| **POST** | `/api/payments/create-order` | Yes (JWT) | Generates a verified Razorpay order for the selected trek. |
-| **POST** | `/api/payments/verify` | Yes (JWT) | Verifies the Razorpay payment signature, logs booking row, and dispatches invoice. |
+| `GET` | `/health` | No | Liveness check |
+| `POST` | `/api/payments/create-order` | Supabase JWT | Create a Razorpay order for `trek_id`, priced on the server |
+| `POST` | `/api/payments/verify` | Supabase JWT | Verify the signature, save the booking, and send the receipt |
+| `POST` | `/api/payments/webhook` | Razorpay signature | Backup path for recording a payment |
+| `POST` | `/api/enquiries` | No (rate limited) | Contact or trek enquiry |
 
----
+## Project Structure
 
-## 🔄 User Flows
+```text
+trailvista/
+├── backend/                 FastAPI app
+│   ├── server.py            App entry: CORS, /health, router wiring
+│   ├── payments.py          Razorpay order, verify, and webhook routes
+│   ├── enquiries.py         Enquiry route and in-memory rate limiter
+│   ├── email_service.py     Receipt templates; sends via Resend or SMTP
+│   └── trek_prices.py       Server-side trek prices (INR)
+├── frontend/                React SPA (Create React App + Tailwind)
+│   ├── src/pages/           Route pages (Home, TrekDetail, Account, ...)
+│   ├── src/components/      Shared UI (Navbar, TrekCard, AuthLayout, ...)
+│   ├── src/context/         Auth and theme providers
+│   ├── src/data/            Trek and blog content
+│   ├── src/lib/             Supabase client, payment and enquiry services
+│   ├── api/keep-alive.js    Vercel serverless function for the cron job
+│   └── vercel.json          Cron schedule and security headers
+├── supabase/migrations/     SQL schema, RLS, grants, RPCs (run in order)
+├── tests/                   Backend pytest suite (payments, enquiries)
+├── docs/screenshots/        README images
+└── render.yaml              Render blueprint for the backend
+```
 
-### Signup & Verification
-1. User provides signup credentials in `/signup`.
-2. Frontend calls `/api/auth/check-user` to check for duplicates. If yes, it shows a login redirect message.
-3. If new, Supabase sends a confirmation email containing a verification hash.
-4. User clicks the link, gets authenticated, and routes back to the app.
+## Tech Stack
 
-### Booking & Payment
-1. Authenticated user navigates to the Trek Detail page.
-2. Selects a departure date from the date list card.
-3. Clicks **Book Now**.
-4. Razorpay checkout modal overlay opens. User processes the transaction.
-5. On transaction completion, backend verifies the signature, updates the database, and dispatches the HTML email receipt.
+- **Frontend:** React 19, React Router 7, Tailwind CSS 3, Framer Motion, lucide-react, Create React App
+- **Backend:** Python 3.11, FastAPI, Uvicorn, Pydantic 2, Razorpay Python SDK
+- **Data and auth:** Supabase (Postgres, Auth, RLS)
+- **Email:** Resend or SMTP
+- **Hosting:** Vercel (frontend and cron), Render (backend)
 
----
+## Roadmap / Known Issues
 
-## 🔒 Security Notes
-- **Verification Integrity:** All signatures are verified on the backend using Python HMAC-SHA256 comparison methods, protecting against client-side spoofing.
-- **Role Isolation:** The administrative `SUPABASE_SERVICE_ROLE_KEY` is restricted strictly to the backend environment variables.
-- **CORS Protection:** Cross-origin checks restrict resource sharing to specified domain origins configured via `CORS_ORIGINS`.
-- **Database Rules:** PostgREST database queries require JWT authorization tokens to validate access permissions.
+**Known issues**
 
----
+- Trek prices are defined twice: in `backend/trek_prices.py` and in `frontend/src/data/treksData.js`. Update both together. The backend copy decides what gets charged.
+- The enquiry rate limit lives in process memory. It resets when the backend restarts and isn't shared across instances.
+- `REACT_APP_RAZORPAY_CONFIG_ID` falls back to a hardcoded config ID in `frontend/src/lib/paymentService.js`.
 
-## 📸 Screenshots
+**Roadmap**
 
-![Home Page Screenshot](./docs/screenshots/home.png)
-![Trek Detail Page Screenshot](./docs/screenshots/trek-detail.png)
-![Booking Checkout Screenshot](./docs/screenshots/booking.png)
+- [ ] Admin dashboard for bookings and departures
+- [ ] Live seat inventory management
+- [ ] Coupon codes
+- [ ] PDF invoices attached to receipts
 
----
+<!-- TODO: confirm roadmap items are still current -->
 
-## 📈 Future Roadmap
-- [ ] **Admin Dashboard:** Live panel for bookings log and batch list configurations.
-- [ ] **User Booking History:** Client profile page listing completed and upcoming treks.
-- [ ] **Trek Availability Management:** Real-time seat inventory adjustments.
-- [ ] **Coupon System:** Discount codes support at Razorpay checkout.
-- [ ] **WhatsApp notifications:** Departure notifications and weather warnings via Twilio/WhatsApp APIs.
-- [ ] **PDF Invoice Generator:** PDF invoices attached directly to confirmation emails.
+## Contributing
 
----
+1. Fork the repo, then create a branch from `main`:
 
-## 🤝 Contributing
-Contributions are welcome. Please follow these guidelines:
-1. Fork the repository and create your feature branch: `git checkout -b feature/amazing-feature`.
-2. Commit your changes following conventional rules: `git commit -m "feat: add coupons support"`.
-3. Push to the branch: `git push origin feature/amazing-feature`.
-4. Open a Pull Request.
+   ```bash
+   git checkout -b feat/<SHORT_NAME>
+   ```
 
----
+2. Set up the backend and frontend as described in [Getting Started](#getting-started).
+3. Install the backend test dependencies from the repo root:
 
-## 📄 License
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+   ```bash
+   pip install -r backend/requirements.txt -r backend/requirements-dev.txt
+   ```
 
----
+4. Run the backend tests from the repo root. They mock Razorpay and Supabase, so no `.env` is needed:
 
-<p align="center">
-  <b>Built with ❤️ for Himalayan explorers.</b>
-</p>
+   ```bash
+   pytest tests/
+   ```
+
+5. Run the frontend tests from `frontend/`:
+
+   ```bash
+   npm test -- --watchAll=false
+   ```
+
+6. Use [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `chore:`, ...) and keep each commit focused.
+7. Push your branch and open a pull request against `main`. Describe what changed and how you tested it.
+
+If you add a migration, number it after the latest file in `supabase/migrations/`.
+
+## License
+
+[MIT](LICENSE) © 2026 Dev Kansal
+
+## Acknowledgements / Contact
+
+- Built on [Supabase](https://supabase.com), [Razorpay](https://razorpay.com), [FastAPI](https://fastapi.tiangolo.com), and [Create React App](https://create-react-app.dev).
+- Partner and company logos in `frontend/public/logos/` belong to their owners.
+- Questions or bugs: [open an issue](https://github.com/thedevkansal/trailvista/issues).
+
+<!-- TODO: add maintainer contact (email or social) if you want one public -->
