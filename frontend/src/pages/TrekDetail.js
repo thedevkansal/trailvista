@@ -171,6 +171,12 @@ const TrekDetail = () => {
             if (!result?.success) {
               throw new Error(VERIFY_FAILED_MESSAGE);
             }
+            if (result.booking?.booking_status === 'overbooked') {
+              // Paid, but someone else took the last seat first; staff follow up.
+              setPaymentError(result.message);
+              loadInventory();
+              return;
+            }
             setBookingSuccess({
               ...result,
               selected_date: selectedDate
