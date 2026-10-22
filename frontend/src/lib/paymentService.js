@@ -145,7 +145,7 @@ export function openRazorpayCheckout({
       },
     },
     theme: {
-      color: '#0ea5e9',
+      color: '#2F5D4E',
     },
   };
 
