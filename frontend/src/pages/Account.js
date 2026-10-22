@@ -38,6 +38,9 @@ const STATUS_STYLES = {
   refunded: 'bg-sky-400/10 text-sky-300 border-sky-400/20',
 };
 
+// Paid after the departure filled up; staff move the booking or refund it.
+const STATUS_LABELS = { overbooked: 'awaiting new date' };
+
 const StatusPill = ({ status }) => {
   const key = (status || 'pending').toLowerCase();
   return (
@@ -46,7 +49,7 @@ const StatusPill = ({ status }) => {
         STATUS_STYLES[key] || STATUS_STYLES.pending
       }`}
     >
-      {key}
+      {STATUS_LABELS[key] || key}
     </span>
   );
 };
