@@ -15,6 +15,7 @@ sys.path.insert(0, str(BACKEND_DIR))
 from fastapi import FastAPI  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
+import coupons  # noqa: E402
 import payments  # noqa: E402
 from trek_prices import TREK_PRICES  # noqa: E402
 
@@ -261,6 +262,7 @@ class Harness:
     def __init__(self, monkeypatch):
         self._monkeypatch = monkeypatch
         self.sent_emails = []
+        coupons._check_hits.clear()
         self.razorpay = FakeRazorpay()
         self.supabase = FakeSupabase()
 
@@ -282,6 +284,7 @@ class Harness:
 
         app = FastAPI()
         app.include_router(payments.payments_router)
+        app.include_router(coupons.coupons_router)
         app.dependency_overrides[payments.get_current_user] = lambda: {
             "id": USER_ID,
             "email": USER_EMAIL,
