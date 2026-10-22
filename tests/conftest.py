@@ -15,6 +15,7 @@ sys.path.insert(0, str(BACKEND_DIR))
 from fastapi import FastAPI  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
+import admin  # noqa: E402
 import coupons  # noqa: E402
 import payments  # noqa: E402
 from trek_prices import TREK_PRICES  # noqa: E402
@@ -154,9 +155,15 @@ class FakeSupabase:
 
     @staticmethod
     def _hit(row, params):
-        return all(
-            _matches(row, k, v) for k, v in (params or {}).items() if k not in ("select", "limit", "offset", "order")
-        )
+        conditions = []
+        for key, value in (params or {}).items():
+            if key in ("select", "limit", "offset", "order"):
+                continue
+            if key == "and":  # and=(col.op.value,col.op.value)
+                conditions += [c.split(".", 1) for c in value.strip("()").split(",")]
+            else:
+                conditions.append((key, value))
+        return all(_matches(row, k, v) for k, v in conditions)
 
     def _select(self, table, params):
         params = dict(params or {})
@@ -285,6 +292,7 @@ class Harness:
         app = FastAPI()
         app.include_router(payments.payments_router)
         app.include_router(coupons.coupons_router)
+        app.include_router(admin.admin_router)
         app.dependency_overrides[payments.get_current_user] = lambda: {
             "id": USER_ID,
             "email": USER_EMAIL,
