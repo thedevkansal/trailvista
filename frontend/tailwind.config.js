@@ -20,6 +20,15 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			tv: {
+  				bg: 'rgb(var(--tv-bg) / <alpha-value>)',
+  				surface: 'rgb(var(--tv-surface) / <alpha-value>)',
+  				fg: 'rgb(var(--tv-fg) / <alpha-value>)',
+  				muted: 'rgb(var(--tv-muted) / <alpha-value>)',
+  				accent: 'rgb(var(--tv-accent) / <alpha-value>)',
+  				'on-accent': 'rgb(var(--tv-on-accent) / <alpha-value>)',
+  				ink: '#141A17'
+  			},
   			alpenglow: {
   				DEFAULT: '#F2A65A',
   				deep: '#E08A3C',
