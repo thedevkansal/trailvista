@@ -3,7 +3,7 @@ import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   MapPin, Calendar, Mountain, Shield, Star,
-  ChevronDown, Check, X, ShieldAlert, MessageCircle, Info
+  ChevronDown, Check, X, ShieldAlert, MessageCircle, Info, Download, Loader2
 } from 'lucide-react';
 import EnquiryModal from '../components/EnquiryModal';
 import CouponField from '../components/CouponField';
@@ -14,6 +14,7 @@ import { loadRazorpay } from '../lib/loadRazorpay';
 import { departureOptions, firstOpenDeparture, seatsLabel, FEW_SEATS } from '../lib/departures';
 import { fetchDepartures } from '../lib/departureService';
 import { trekDetails } from '../lib/trekDetails';
+import { downloadBrochure } from '../lib/brochure';
 import {
   createPaymentOrder,
   validateCoupon,
@@ -42,6 +43,7 @@ const TrekDetail = () => {
   const [inventory, setInventory] = useState(null);
   // Discount checked by the server: { code, original_amount, discount_amount, final_amount }.
   const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [brochureState, setBrochureState] = useState('idle'); // idle | busy | error
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -235,6 +237,17 @@ const TrekDetail = () => {
     disabled: paymentLoading || !!bookingSuccess,
   };
 
+  const handleBrochure = async () => {
+    setBrochureState('busy');
+    try {
+      await downloadBrochure(trek, departures);
+      setBrochureState('idle');
+    } catch (err) {
+      console.error('Brochure download failed:', err);
+      setBrochureState('error');
+    }
+  };
+
   const openEnquiry = () => {
     if (!user) {
       navigate('/signup', { state: { from: location.pathname } });
@@ -354,7 +367,28 @@ const TrekDetail = () => {
 
             {/* Overview */}
             <section id="overview">
-              <h2 className={sectionTitle}>Overview</h2>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <h2 className={sectionTitle}>Overview</h2>
+                <button
+                  type="button"
+                  onClick={handleBrochure}
+                  disabled={brochureState === 'busy'}
+                  className="tv-btn-ghost h-11 px-5 text-sm"
+                  data-testid="trek-detail-download-brochure"
+                >
+                  {brochureState === 'busy' ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Download className="h-4 w-4" />
+                  )}
+                  Download brochure
+                </button>
+              </div>
+              {brochureState === 'error' && (
+                <p className="mt-3 text-sm text-red-400" role="alert">
+                  Couldn’t create the brochure. Please try again.
+                </p>
+              )}
               <p className="mt-6 text-lg leading-relaxed text-[#94A3B8]">{trek.overview}</p>
 
               <dl className="mt-10 grid grid-cols-2 gap-x-8 md:grid-cols-4">
