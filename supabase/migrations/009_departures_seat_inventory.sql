@@ -74,6 +74,24 @@ INSERT INTO public.departures (trek_id, departure_date, capacity) VALUES
   ('stok-kangri-expedition', '2027-08-21', 20)
 ON CONFLICT (trek_id, departure_date) DO NOTHING;
 
+-- Count bookings made before seat tracking existed against their departure,
+-- raising capacity where a date was already sold past 20.
+UPDATE public.departures d
+   SET seats_booked = b.n,
+       capacity = GREATEST(d.capacity, b.n),
+       updated_at = now()
+  FROM (
+    SELECT trek_id, departure_date, count(*)::integer AS n
+      FROM public.bookings
+     WHERE departure_date IS NOT NULL
+       AND payment_status = 'paid'
+       AND booking_status = 'confirmed'
+     GROUP BY trek_id, departure_date
+  ) b
+ WHERE d.trek_id = b.trek_id
+   AND d.departure_date = b.departure_date
+   AND d.seats_booked = 0;
+
 -- Records a verified payment as a booking and takes its seat in one
 -- transaction. Idempotent on razorpay_payment_id: /verify and the webhook can
 -- both call it for the same payment and only the first creates a booking.
