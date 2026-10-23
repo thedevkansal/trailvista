@@ -19,7 +19,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, BackgroundTasks, 
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
-from coupons import MIN_ORDER_PAISE, quote as quote_coupon, rupees
+from coupons import MIN_ORDER_PAISE, check_rate_limit as check_coupon_rate_limit, quote as quote_coupon, rupees
 from email_service import send_booking_confirmation_email
 from supabase_rest import (
     db_headers,
@@ -428,6 +428,8 @@ def create_order(body: CreateOrderRequest, user_id: str = Depends(get_current_us
     discount = 0
     coupon_code = None
     if body.coupon_code and body.coupon_code.strip():
+        # Shares the /coupons/validate limit so codes can't be guessed here instead.
+        check_coupon_rate_limit(user_id)
         coupon_quote = quote_coupon(body.coupon_code, body.trek_id)
         coupon_code, discount = coupon_quote.code, coupon_quote.discount_paise
     amount_paise = original_paise - discount

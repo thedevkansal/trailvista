@@ -326,3 +326,13 @@ def test_webhook_rejects_payment_short_of_discounted_amount(harness):
 
     assert resp.json()["status"] == "rejected"
     assert supabase.inserted == []
+
+
+def test_create_order_shares_the_code_guessing_limit(harness):
+    harness.configure(coupons=[])
+
+    statuses = [create_order(harness, coupon_code=f"GUESS{i}").status_code for i in range(coupons.CHECK_LIMIT + 1)]
+
+    assert statuses[:-1] == [400] * coupons.CHECK_LIMIT
+    assert statuses[-1] == 429
+    assert harness.razorpay.created_orders == []

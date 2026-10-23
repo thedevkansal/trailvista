@@ -124,7 +124,7 @@ def rupees(paise: int) -> float | int:
     return paise // 100 if paise % 100 == 0 else paise / 100
 
 
-def _check_rate_limit(user_id: str) -> None:
+def check_rate_limit(user_id: str) -> None:
     now = time.monotonic()
     with _check_lock:
         hits = _check_hits[user_id]
@@ -142,7 +142,7 @@ class ValidateCouponRequest(BaseModel):
 
 @coupons_router.post("/validate")
 def validate_coupon(body: ValidateCouponRequest, user_id: str = Depends(get_current_user_id)):
-    _check_rate_limit(user_id)
+    check_rate_limit(user_id)
     result = quote(body.code, body.trek_id)
     logger.info("coupon_validated code=%s trek_id=%s user_id=%s", result.code, body.trek_id, user_id)
     return {
