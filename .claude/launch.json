@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "frontend", "start"],
+      "env": { "PORT": "3002", "BROWSER": "none" },
+      "port": 3002
+    }
+  ]
+}
